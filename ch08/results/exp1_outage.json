@@ -1,0 +1,222 @@
+[
+ {
+  "id": "D01",
+  "sec": 2.1639955999999074,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D02",
+  "sec": 2.148104500003683,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D03",
+  "sec": 2.1485857000006945,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D04",
+  "sec": 2.1617927000042982,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D05",
+  "sec": 2.032790600002045,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D06",
+  "sec": 2.0327212999982294,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D07",
+  "sec": 2.0340682999958517,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D08",
+  "sec": 2.0164211000010255,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D09",
+  "sec": 2.035989800002426,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D10",
+  "sec": 2.0056363999974565,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D11",
+  "sec": 2.0195385000042734,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D12",
+  "sec": 2.034035999997286,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D13",
+  "sec": 2.0476771000030567,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D14",
+  "sec": 2.037193099997239,
+  "cause": "APIConnectionError",
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D15",
+  "sec": 2.031600599999365,
+  "cause": "APIConnectionError",
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D16",
+  "sec": 2.031298299996706,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D17",
+  "sec": 2.020326500001829,
+  "cause": "APIConnectionError",
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D18",
+  "sec": 2.016322000003129,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D19",
+  "sec": 2.0068700999981957,
+  "cause": "APIConnectionError",
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ },
+ {
+  "id": "D20",
+  "sec": 2.008981400002085,
+  "cause": "APIConnectionError",
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "handoff": true,
+   "answer": "답변이 늦어지고 있어 상담원에게 연결해 드리겠습니다."
+  }
+ }
+]
