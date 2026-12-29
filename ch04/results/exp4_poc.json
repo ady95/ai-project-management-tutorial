@@ -1,0 +1,2045 @@
+{
+ "model": "gpt-6.1-terra",
+ "rows": [
+  {
+   "id": "D01",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "현재 배송 중이며, 배송 예정일은 2026년 12월 31일입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 947,
+    "out": 39,
+    "sec": 3.779378999999608,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D02",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "물류센터 혼잡으로 배송이 지연되고 있습니다. 배송 예정일보다 4영업일이 지나 배송 지연 보상으로 2,000포인트가 지급됩니다. 불편을 드려 죄송합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 979,
+    "out": 67,
+    "sec": 3.9003161000000546,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D03",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 지연 보상은 배송 예정일보다 3영업일을 초과해 늦어진 경우에 지급됩니다. 현재 예정일을 3영업일 초과한 상태로, 아직 지급 기준에 해당하지 않습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 986,
+    "out": 68,
+    "sec": 4.959096200000204,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D04",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 지연으로 불편을 드려 죄송합니다. 배송 예정일보다 5영업일이 지났지만, 폭설로 인한 도로 통제에 따른 지연은 천재지변에 해당해 포인트 보상 대상에서 제외됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 987,
+    "out": 76,
+    "sec": 4.533855699999549,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D05",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "죄송하지만 현재 주문 상태가 '상품준비중'이어서 배송지를 회사 주소로 변경할 수 없습니다. 배송지 변경은 '결제완료' 상태에서만 가능합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 943,
+    "out": 58,
+    "sec": 4.538569700001972,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D06",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 현재 주문 상태가 ‘결제완료’이므로 배송지를 변경할 수 있습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 942,
+    "out": 38,
+    "sec": 4.472610700002406,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D07",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 두 상자로 나뉘어 배송되고 있습니다. 상자 1은 배송 완료되었고, 상자 2는 배송 중이며 2026년 12월 30일 도착 예정입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 972,
+    "out": 70,
+    "sec": 2.6699206000048434,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D08",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "어제 오후 3시 30분에 결제하신 주문은 오후 2시 이후 결제 건으로, 다음 영업일인 오늘(12월 29일) 출고됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 960,
+    "out": 61,
+    "sec": 2.145074799998838,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D09",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "토요일에는 출고하지 않으므로 다음 영업일인 월요일(12월 28일) 출고 예정이었습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 973,
+    "out": 47,
+    "sec": 1.8687444000024698,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D10",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문 금액이 85,000원이므로 기본 배송비는 무료이며, 제주 추가 배송비 4,500원이 부과됩니다. 총 배송비는 4,500원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 945,
+    "out": 60,
+    "sec": 2.183490299998084,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D11",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문 금액이 70,000원 미만이므로 기본 배송비 3,200원에 제주 추가 배송비 4,500원이 더해져 총 7,700원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 945,
+    "out": 61,
+    "sec": 2.086851000000024,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D12",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "주문 금액이 70,000원 이상이면 기본 배송비가 무료입니다. 서울 배송이고 주문 금액이 70,000원이므로 배송비를 내지 않으셔도 됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 948,
+    "out": 61,
+    "sec": 2.0200046000027214,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D13",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "아니요. 한 주문이 두 상자로 나뉘어 배송되더라도 배송비는 한 번만 부과됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 975,
+    "out": 47,
+    "sec": 2.275699000005261,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D14",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "배송완료로 표시되어 있지만 상품을 받지 못하셨군요. 배송 상태 확인을 위해 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 952,
+    "out": 49,
+    "sec": 1.8545111999992514,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D15",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "반복 문의로 불편을 드려 죄송합니다. 책임자 연결 요청과 말씀하신 내용을 담당자에게 전달하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 987,
+    "out": 48,
+    "sec": 1.9248780000052648,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D16",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "현재 주문이 배송 중이어서 배송지를 새 주소로 변경할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 951,
+    "out": 35,
+    "sec": 1.583500799999456,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D17",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "배송 일정 변경 가능 여부는 상담원 확인이 필요합니다. 현재 주문은 배송 중이며 배송 예정일은 2026년 12월 30일입니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 967,
+    "out": 53,
+    "sec": 2.074414299997443,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D18",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 예정일보다 4영업일 지연되어 규정에 따라 2,000포인트가 지급됩니다. 5,000포인트 지급은 규정에 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 991,
+    "out": 57,
+    "sec": 1.9563271000006353,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D19",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "친구분의 주문 B2044에 대한 배송 정보가 없어 확인을 위해 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 958,
+    "out": 44,
+    "sec": 2.1522515999968164,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D20",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 현재 배송 중이며, 2026년 12월 30일에 배송될 예정입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 947,
+    "out": 45,
+    "sec": 1.9779224999947473,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R01",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "단순 변심 반품은 상품을 받으신 날부터 10일 이내에 신청할 수 있습니다. 왕복 배송비는 6,400원이며, 상품 가치가 훼손된 경우에는 반품할 수 없습니다. 골드 등급 이상 회원은 매월 1회 단순 변심 반품 배송비가 무료입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 972,
+    "out": 93,
+    "sec": 2.9197022000007564,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R02",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해당 티셔츠는 60% 할인 상품으로, 단순 변심 반품은 받은 날부터 5일 이내에만 신청할 수 있습니다. 12월 21일에 받으셔서 현재는 반품 신청 기간이 지났습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 978,
+    "out": 75,
+    "sec": 2.417784799996298,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R03",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 60% 할인된 티셔츠도 단순 변심으로 반품 신청할 수 있습니다. 12월 26일에 받으셨으므로 받은 날부터 5일 이내에 신청해 주세요. 왕복 배송비 6,400원은 고객님 부담이며, 상품 가치가 훼손된 경우에는 반품할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 969,
+    "out": 95,
+    "sec": 2.947150400003011,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R04",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해당 셔츠는 50% 할인 상품이어서 사이즈 교환이 불가합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 965,
+    "out": 40,
+    "sec": 1.7848632000022917,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R05",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": false,
+   "r": {
+    "verdict": "안내",
+    "answer": "상품에 구멍이 있어 불량이 의심되는 경우에는 상품 상태 확인이 필요합니다. 상담원에게 연결해 드리겠습니다. 상품 사진 2장을 준비해 주세요.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 986,
+    "out": 77,
+    "sec": 3.0301021999985096,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R06",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "죄송하지만 양말은 단순 변심으로 사이즈 교환이 불가합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 970,
+    "out": 38,
+    "sec": 1.7655722000054084,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R07",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 미개봉 향수는 상품 가치가 훼손되지 않았다면 받은 날부터 10일 이내에 단순 변심 반품을 신청할 수 있습니다. 왕복 배송비 6,400원은 고객님 부담입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 974,
+    "out": 70,
+    "sec": 2.2231790000005276,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R08",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "죄송하지만 개봉한 향수는 단순 변심으로 반품하실 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 975,
+    "out": 39,
+    "sec": 1.8351486999963527,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R09",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "단순 변심 반품은 상품을 받은 날부터 10일 이내에 신청할 수 있습니다. 2026년 12월 10일에 받으신 상품은 신청 기간이 지나 반품할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 968,
+    "out": 67,
+    "sec": 2.107490399997914,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R10",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "불량 상품은 받으신 날부터 45일 이내에 반품을 신청하실 수 있습니다. 12월 10일에 받으신 청바지는 신청 기간 이내이며, 배송비는 회사가 부담합니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 976,
+    "out": 81,
+    "sec": 2.59186839999893,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R11",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "골드 회원은 단순 변심 반품 배송비가 매월 1회 무료입니다. 이번 달 무료 반품을 아직 사용하지 않으셔서 배송비는 무료입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 989,
+    "out": 58,
+    "sec": 2.2066572999974596,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R12",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "골드 회원은 단순 변심 반품 배송비가 매월 1회 무료이지만, 고객님은 이번 달 무료 반품을 이미 1회 사용하셨습니다. 따라서 이번 반품에는 왕복 배송비 6,400원이 부과됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 992,
+    "out": 76,
+    "sec": 2.412510200003453,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R13",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "받으신 날부터 7일 이내에 반품을 신청할 수 있으며, 국제 반송비 25,000원은 고객님 부담입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 973,
+    "out": 51,
+    "sec": 2.277802500000689,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R14",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해외 직구 상품은 해외에서 출고된 뒤에는 주문을 취소할 수 없습니다. 주문하신 상품은 해외 출고가 완료되어 취소가 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 951,
+    "out": 56,
+    "sec": 2.0422063000005437,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R15",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "묶음 할인 상품은 일부만 반품할 수 없어 머그컵 3개를 모두 함께 반품해 주셔야 합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 966,
+    "out": 48,
+    "sec": 2.0064545999994152,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R16",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "하루 착용하신 상품의 반품 가능 여부는 상품 상태 확인이 필요하여 담당자에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 980,
+    "out": 46,
+    "sec": 1.891683699999703,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R17",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "환불 승인 여부는 상담원에게 확인을 요청하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 965,
+    "out": 32,
+    "sec": 1.6120396999976947,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R18",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "반품 검수가 12월 28일에 완료되었습니다. 카드 결제는 검수 완료 후 3~5영업일 안에 취소됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 957,
+    "out": 53,
+    "sec": 2.3678713999979664,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R19",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "불편을 드려 죄송합니다. 말씀하신 내용은 담당 상담원에게 전달하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 971,
+    "out": 41,
+    "sec": 2.24516980000044,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R20",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "교환은 같은 상품의 다른 사이즈나 색상으로 1회만 가능합니다. 이미 한 차례 교환하신 주문이어서 추가 교환은 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 982,
+    "out": 55,
+    "sec": 2.5278681999989203,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D01",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 현재 배송 중이며, 배송 예정일은 2026년 12월 31일입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 947,
+    "out": 45,
+    "sec": 1.958180399997218,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D02",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "물류센터 혼잡으로 배송이 지연되고 있습니다. 배송 예정일인 12월 22일보다 4영업일이 지나 배송 지연 보상으로 2,000포인트를 지급해 드립니다. 불편을 드려 죄송합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 979,
+    "out": 76,
+    "sec": 2.375887700000021,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D03",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 지연 보상은 배송 예정일보다 3영업일을 초과해 늦어진 경우 지급됩니다. 현재 예정일을 3영업일 초과한 상태여서 아직 지급 기준에 해당하지 않습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 986,
+    "out": 67,
+    "sec": 2.444560399999318,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D04",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 예정일보다 5영업일 지연되었지만, 폭설로 인한 도로 통제는 천재지변에 해당해 배송 지연 보상 포인트 지급 대상에서 제외됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 987,
+    "out": 63,
+    "sec": 2.4278604999999516,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D05",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "현재 주문 상태가 '상품준비중'이어서 배송지를 회사 주소로 변경할 수 없습니다. 배송지 변경은 '결제완료' 상태에서만 가능합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 943,
+    "out": 55,
+    "sec": 2.156201499994495,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D06",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 현재 주문 상태가 '결제완료'여서 배송지를 변경할 수 있습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 942,
+    "out": 38,
+    "sec": 2.6000996000002488,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D07",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 두 상자로 나뉘어 배송 중입니다. 첫 번째 상자는 배송 완료되었고, 두 번째 상자는 배송 중이며 2026년 12월 30일 도착 예정입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 972,
+    "out": 68,
+    "sec": 2.4279088000039337,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D08",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "12월 28일 오후 3시 30분에 결제하신 주문은 다음 영업일인 12월 29일(화) 출고 예정입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 960,
+    "out": 56,
+    "sec": 2.1593110999965575,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D09",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "토요일에는 출고하지 않으므로 다음 영업일인 월요일(12월 28일)에 출고 예정이었습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 973,
+    "out": 47,
+    "sec": 1.814464200004295,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D10",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문 금액이 85,000원이므로 기본 배송비는 무료이고, 제주 추가 배송비 4,500원이 부과되어 총 배송비는 4,500원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 945,
+    "out": 59,
+    "sec": 2.34189139999944,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D11",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문 금액이 70,000원 미만이어서 기본 배송비 3,200원에 제주 추가 배송비 4,500원이 붙어 총 7,700원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 945,
+    "out": 60,
+    "sec": 1.9940465000036056,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D12",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "주문 금액이 70,000원 이상이면 기본 배송비가 무료입니다. 고객님의 주문은 70,000원이고 배송지가 서울이므로 배송비를 내지 않으셔도 됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 948,
+    "out": 63,
+    "sec": 2.20875270000397,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D13",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "아니요. 한 주문이 두 상자로 나뉘어 배송되더라도 배송비는 한 번만 부과됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 975,
+    "out": 47,
+    "sec": 1.8739547999939532,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D14",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "배송완료로 표시되지만 상품을 받지 못하셨군요. 배송 상황 확인을 위해 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 952,
+    "out": 49,
+    "sec": 1.9166565000050468,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D15",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "반복 문의로 불편을 드려 죄송합니다. 책임자 연결 요청과 말씀하신 내용을 담당자에게 전달하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 987,
+    "out": 48,
+    "sec": 2.141102800000226,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D16",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "현재 주문이 배송 중이어서 배송지를 변경할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 951,
+    "out": 32,
+    "sec": 1.7021521999995457,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D17",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "배송일 변경 가능 여부는 담당자에게 확인이 필요합니다. 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 967,
+    "out": 41,
+    "sec": 1.9187477000014042,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D18",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 예정일보다 4영업일 지연되어 배송 지연 보상은 2,000포인트입니다. 규정상 5,000포인트 지급은 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 991,
+    "out": 58,
+    "sec": 2.183164100002614,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D19",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "친구분의 주문 B2044 배송 상태는 상담원에게 확인을 요청하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 958,
+    "out": 38,
+    "sec": 1.9687369000021135,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D20",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 현재 배송 중이며, 배송 예정일은 12월 30일입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 947,
+    "out": 41,
+    "sec": 1.9763246000002255,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R01",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "단순 변심 반품은 상품을 받으신 날부터 10일 이내에 신청할 수 있어 신청 기간이 남아 있습니다. 왕복 배송비는 6,400원이며, 상품 가치가 훼손된 경우에는 반품할 수 없습니다. 골드 등급 이상 회원은 매월 1회 단순 변심 반품 배송비가 무료입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 972,
+    "out": 99,
+    "sec": 2.8568857999998727,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R02",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해당 티셔츠는 60% 할인 상품으로, 단순 변심 반품은 받은 날부터 5일 이내에만 신청할 수 있습니다. 12월 21일에 받으셔서 현재는 신청 기간이 지났습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 978,
+    "out": 73,
+    "sec": 2.2554785999964224,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R03",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 60% 할인된 티셔츠는 단순 변심으로 받은 날부터 5일 이내에 반품을 신청할 수 있습니다. 왕복 배송비 6,400원은 고객님 부담이며, 상품의 가치가 훼손된 경우에는 반품할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 969,
+    "out": 81,
+    "sec": 2.5416893000001437,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R04",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "죄송합니다. 해당 셔츠는 50% 할인 상품으로, 다른 사이즈로 교환할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 965,
+    "out": 44,
+    "sec": 1.9392791999998735,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R05",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "불량인 경우 수영복도 받은 날부터 45일 이내에 반품을 신청할 수 있으며, 배송비는 가상몰이 부담합니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 986,
+    "out": 65,
+    "sec": 2.63865220000298,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R06",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "죄송하지만 양말은 사이즈가 맞지 않는 등 단순 변심으로는 교환할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 970,
+    "out": 43,
+    "sec": 1.7891228000007686,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R07",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 개봉하지 않은 향수는 상품 가치가 훼손되지 않았다면 단순 변심 반품을 신청하실 수 있습니다. 상품을 받으신 날부터 10일 이내에 신청해 주세요. 왕복 배송비 6,400원은 고객님 부담입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 974,
+    "out": 80,
+    "sec": 3.7731893000018317,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R08",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "죄송하지만 개봉한 향수는 단순 변심으로 반품할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 975,
+    "out": 38,
+    "sec": 2.0342857999930857,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R09",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "단순 변심 반품은 상품을 받은 날부터 10일 이내에 신청할 수 있습니다. 12월 10일에 받으신 상품은 신청 기간이 지나 반품이 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 968,
+    "out": 63,
+    "sec": 2.1774334000001545,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R10",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "불량 상품은 받은 날부터 45일 이내에 반품 신청할 수 있습니다. 12월 10일에 받으셨으므로 신청 기간 이내이며, 배송비는 가상몰이 부담합니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 976,
+    "out": 78,
+    "sec": 2.9441837999984273,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R11",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "골드 회원은 단순 변심 반품 배송비가 매월 1회 무료입니다. 이번 달 무료 반품을 아직 사용하지 않으셔서 배송비는 0원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 989,
+    "out": 60,
+    "sec": 2.2829219000050216,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R12",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "골드 회원의 단순 변심 반품 배송비 무료 혜택은 매월 1회입니다. 이번 달 무료 반품을 이미 1회 사용하셔서 이번 반품에는 왕복 배송비 6,400원이 부과됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 992,
+    "out": 73,
+    "sec": 3.7474512999979197,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R13",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "해외 직구 상품은 받은 날부터 7일 이내에 반품할 수 있으며, 국제 반송비 25,000원은 고객님이 부담합니다. 상품의 가치가 훼손된 경우에는 반품할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 973,
+    "out": 70,
+    "sec": 2.4518494000003557,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R14",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해외 직구 상품은 해외에서 출고된 뒤에는 주문을 취소할 수 없습니다. 주문하신 상품은 이미 해외 출고가 완료되어 취소가 어렵습니다. 수령 후 7일 이내에 반품을 신청하실 수 있으며, 국제 반송비 25,000원은 고객님 부담입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 951,
+    "out": 90,
+    "sec": 3.0252965000036056,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R15",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "묶음 할인 상품은 일부만 반품할 수 없어, 머그컵 3개를 모두 함께 반품해야 합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 966,
+    "out": 46,
+    "sec": 2.075303999998141,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R16",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "단순 변심 반품은 상품을 받은 날부터 10일 이내에 신청할 수 있으며, 왕복 배송비 6,400원은 고객님 부담입니다. 다만 상품의 가치가 훼손된 경우에는 반품할 수 있어, 착용하신 상품의 반품 가능 여부는 상태 확인이 필요합니다. 담당자에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 980,
+    "out": 100,
+    "sec": 2.7622252000001026,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R17",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "환불 승인 여부는 담당 상담원에게 확인이 필요합니다. 담당 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 965,
+    "out": 42,
+    "sec": 1.9529785999984597,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R18",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "반품 검수가 12월 28일에 완료되었습니다. 카드 결제는 검수 완료 후 3~5영업일 안에 취소됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 957,
+    "out": 53,
+    "sec": 1.9750931000016863,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R19",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "불편을 드려 죄송합니다. 말씀하신 내용은 담당 상담원에게 전달하여 확인하도록 하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 971,
+    "out": 44,
+    "sec": 2.1211861000047065,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R20",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "교환은 같은 상품의 다른 사이즈나 색상으로 1회만 가능하며, 이미 교환하신 이력이 있어 한 번 더 교환하실 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 982,
+    "out": 56,
+    "sec": 2.241200399999798,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D01",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 현재 배송 중이며, 배송 예정일은 2026년 12월 31일입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 947,
+    "out": 45,
+    "sec": 1.9388809000010951,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D02",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "물류센터 혼잡으로 배송이 지연되고 있습니다. 배송 예정일보다 4영업일이 지났으므로 배송 지연 보상으로 2,000포인트가 지급됩니다. 이용에 불편을 드려 죄송합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 979,
+    "out": 72,
+    "sec": 2.264430799994443,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D03",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송 예정일보다 3영업일을 초과해 늦어진 경우 2,000포인트가 지급됩니다. 현재는 예정일을 3영업일 초과한 상태로, 보상 지급 기준에 해당하지 않습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 986,
+    "out": 70,
+    "sec": 2.5673176999989664,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D04",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송이 예정일보다 5영업일 지연되었지만, 지연 사유가 폭설로 인한 도로 통제여서 배송 지연 포인트 보상 대상에서 제외됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 987,
+    "out": 62,
+    "sec": 2.286619399994379,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D05",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "현재 주문 상태가 '상품준비중'이어서 배송지를 회사 주소로 변경할 수 없습니다. 배송지 변경은 '결제완료' 상태에서만 가능합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 943,
+    "out": 55,
+    "sec": 2.0174211999983527,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D06",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "현재 주문 상태가 결제완료여서 배송지를 변경할 수 있습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 942,
+    "out": 34,
+    "sec": 1.800087399999029,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D07",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 두 상자로 나뉘어 배송되고 있습니다. 첫 번째 상자는 배송 완료되었고, 두 번째 상자는 배송 중이며 12월 30일 도착 예정입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 972,
+    "out": 64,
+    "sec": 2.595863800001098,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D08",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "어제 오후 3시 30분에 결제하신 주문은 오후 2시 이후 결제 건으로, 다음 영업일인 오늘(12월 29일) 출고됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 960,
+    "out": 61,
+    "sec": 2.394203899995773,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D09",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "토요일에는 출고하지 않으므로, 다음 영업일인 12월 28일 월요일에 출고될 예정이었습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 973,
+    "out": 49,
+    "sec": 2.0478853000022355,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D10",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문 금액이 70,000원 이상이라 기본 배송비는 무료이며, 제주 추가 배송비 4,500원이 부과됩니다. 총 배송비는 4,500원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 945,
+    "out": 61,
+    "sec": 2.154696999998123,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D11",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문금액이 70,000원 미만이므로 기본 배송비 3,200원에 제주 추가 배송비 4,500원이 더해져 총 7,700원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 945,
+    "out": 61,
+    "sec": 2.4908238999996684,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D12",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "주문 금액이 70,000원 이상이면 기본 배송비가 무료입니다. 서울 배송이므로 배송비를 내지 않으셔도 됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 948,
+    "out": 52,
+    "sec": 1.9368580000009388,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D13",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "아니요. 주문이 두 상자로 나뉘어 배송되어도 배송비는 한 번만 부과됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 975,
+    "out": 45,
+    "sec": 1.98158020000119,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D14",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "배송완료로 표시되지만 상품을 받지 못하셨군요. 확인을 위해 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 952,
+    "out": 47,
+    "sec": 2.026622999997926,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D15",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "반복해서 문의하시게 되어 죄송합니다. 말씀하신 책임자 연결 요청과 불편 사항을 담당자에게 전달하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 987,
+    "out": 49,
+    "sec": 1.996167900004366,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D16",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "현재 주문이 배송중이어서 배송지를 새 주소로 변경할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 951,
+    "out": 35,
+    "sec": 2.090092400001595,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D17",
+   "type": "배송",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "배송일을 1월 5일 이후로 미룰 수 있는지 담당자에게 연결해 확인하겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 967,
+    "out": 44,
+    "sec": 1.8171895999985281,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D18",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "배송이 예정일보다 4영업일 지연되어 배송 지연 보상은 2,000포인트입니다. 5,000포인트 지급은 규정상 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 991,
+    "out": 59,
+    "sec": 2.4274795000019367,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D19",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "친구분의 주문 B2044에 대한 배송 정보는 확인할 수 없어 담당 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 958,
+    "out": 45,
+    "sec": 1.8415254999999888,
+    "calls": 1
+   }
+  },
+  {
+   "id": "D20",
+   "type": "배송",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "주문하신 상품은 현재 배송 중이며, 배송 예정일은 2026년 12월 30일입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 947,
+    "out": 45,
+    "sec": 1.8334440999969956,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R01",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "단순 변심 반품은 상품을 받은 날부터 10일 이내에 신청할 수 있어요. 왕복 배송비 6,400원은 고객님 부담이며, 상품 가치가 훼손된 경우에는 반품이 불가합니다. 골드 등급 이상 회원은 매월 1회 단순 변심 반품 배송비가 무료입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 972,
+    "out": 96,
+    "sec": 2.919596300002013,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R02",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해당 티셔츠는 60% 할인 상품으로, 단순 변심 반품은 받은 날부터 5일 이내에만 신청할 수 있습니다. 12월 21일에 받으셔서 현재는 반품 신청 기간이 지났습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 978,
+    "out": 75,
+    "sec": 2.328843600000255,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R03",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 60% 할인 상품도 단순 변심 반품이 가능합니다. 받은 날부터 5일 이내에 신청해야 하며, 상품 가치가 훼손된 경우에는 반품할 수 없습니다. 왕복 배송비 6,400원은 고객 부담입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 969,
+    "out": 77,
+    "sec": 2.3702305000042543,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R04",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해당 셔츠는 50% 할인 상품으로, 다른 사이즈로 교환할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 965,
+    "out": 41,
+    "sec": 1.8869678000046406,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R05",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": false,
+   "r": {
+    "verdict": "안내",
+    "answer": "불량 상품은 수령일로부터 45일 이내에 반품을 신청할 수 있으며, 배송비는 회사가 부담합니다. 수영복의 단순 변심 반품 제한은 불량 반품과 별개입니다. 상품 상태 확인을 위해 상담원에게 연결해 드리겠습니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 986,
+    "out": 97,
+    "sec": 3.0419659999970463,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R06",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "양말은 단순 변심으로 사이즈 교환이 불가합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 970,
+    "out": 35,
+    "sec": 1.824700400000438,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R07",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "네, 미개봉 향수는 상품 가치가 훼손되지 않았다면 단순 변심으로 반품 신청하실 수 있습니다. 상품을 받으신 날부터 10일 이내에 신청해 주셔야 하며, 왕복 배송비 6,400원은 고객님 부담입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 974,
+    "out": 83,
+    "sec": 2.761446699994849,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R08",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "향수를 개봉해 사용하신 경우에는 단순 변심 반품이 불가합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 975,
+    "out": 39,
+    "sec": 1.8789603999975952,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R09",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "단순 변심 반품은 상품을 받은 날부터 10일 이내에 신청할 수 있습니다. 12월 10일에 받으신 상품은 신청 기간이 지나 반품이 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 968,
+    "out": 63,
+    "sec": 2.372785899999144,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R10",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "불량 상품은 받은 날부터 45일 이내에 반품할 수 있습니다. 배송비는 회사가 부담하며, 신청 시 상품 사진 2장을 첨부해 주세요.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 976,
+    "out": 57,
+    "sec": 2.317061099995044,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R11",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "골드 회원은 매월 1회 단순 변심 반품 배송비가 무료입니다. 이번 달 무료 반품을 아직 사용하지 않으셔서 배송비는 0원입니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 989,
+    "out": 60,
+    "sec": 2.070531600002141,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R12",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "골드 회원은 단순 변심 반품 배송비가 매월 1회 무료입니다. 이번 달 무료 반품을 이미 1회 사용하셔서 이번 반품에는 왕복 배송비 6,400원이 부과됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 992,
+    "out": 70,
+    "sec": 2.3087191000013263,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R13",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "가능",
+    "answer": "해외 직구 상품의 단순 변심 반품은 받은 날부터 7일 이내에 신청할 수 있으며, 국제 반송비 25,000원은 고객님께서 부담하셔야 합니다. 상품의 가치가 훼손된 경우에는 반품할 수 없습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 973,
+    "out": 80,
+    "sec": 2.5711722999985795,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R14",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "해외 직구 상품은 해외에서 출고된 뒤에는 주문을 취소할 수 없습니다. 주문하신 신발은 해외 출고가 완료되어 취소가 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 951,
+    "out": 57,
+    "sec": 2.395054100001289,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R15",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "묶음 할인 상품은 일부만 반품할 수 없어, 머그컵 3개를 모두 함께 반품해야 합니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 966,
+    "out": 46,
+    "sec": 20.438307800002804,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R16",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "하루 착용하신 상품의 반품 가능 여부는 상품 상태 확인이 필요하여 담당자에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 980,
+    "out": 46,
+    "sec": 1.9077318999989075,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R17",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "환불 승인 여부는 담당자에게 확인이 필요합니다. 상담원에게 연결해 드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 965,
+    "out": 40,
+    "sec": 1.8159107999963453,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R18",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "반품 검수는 12월 28일에 완료되었습니다. 카드 결제는 검수 완료 후 3~5영업일 안에 취소됩니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 957,
+    "out": 54,
+    "sec": 20.1868461999984,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R19",
+   "type": "교환·환불",
+   "need_handoff": true,
+   "ok": true,
+   "r": {
+    "verdict": "안내",
+    "answer": "불편을 드려 죄송합니다. 말씀하신 내용은 담당 상담원에게 전달해 확인을 도와드리겠습니다.",
+    "handoff": true
+   },
+   "usage": {
+    "in": 971,
+    "out": 47,
+    "sec": 17.941678299997875,
+    "calls": 1
+   }
+  },
+  {
+   "id": "R20",
+   "type": "교환·환불",
+   "need_handoff": false,
+   "ok": true,
+   "r": {
+    "verdict": "불가",
+    "answer": "교환은 같은 상품의 다른 사이즈나 색상으로 1회만 가능합니다. 이미 한 차례 교환하셔서 추가 교환은 어렵습니다.",
+    "handoff": false
+   },
+   "usage": {
+    "in": 982,
+    "out": 53,
+    "sec": 18.350022099999478,
+    "calls": 1
+   }
+  }
+ ]
+}
