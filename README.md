@@ -1,2 +1,15 @@
-# ai-project-management-tutorial
-「AI 프로젝트 PM 따라하기」 예제코드 저장소
+# AI 프로젝트 PM 따라하기: 예제코드
+
+위키독스 책 [AI 프로젝트 PM 따라하기](https://wikidocs.net/book/22816)의 실습 코드입니다. 책을 집필하면서 장 단위로 추가합니다.
+
+| 폴더 | 내용 |
+|---|---|
+| [ch03](ch03) | 임계값, LLM 답변의 일관성, RAG, Workflow와 Agent 비교 |
+
+## 준비
+
+```bash
+pip install -r ch03/requirements.txt
+```
+
+`.env.example`을 `.env`로 복사한 뒤 API 키와 모델 이름을 채웁니다. OpenAI 또는 OpenAI 호환 API를 사용할 수 있습니다. API 사용료가 발생할 수 있습니다.
