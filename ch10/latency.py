@@ -1,4 +1,4 @@
-"""10-3: 저장해 둔 답변의 응답 시간을 날짜별로 모아 5초를 넘긴 비율을 본다. (API 불필요)"""
+"""10-2: 저장해 둔 답변의 응답 시간을 날짜별로 모아 5초를 넘긴 비율을 본다. (API 불필요)"""
 import json
 import sys
 from pathlib import Path

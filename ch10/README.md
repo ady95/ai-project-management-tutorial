@@ -5,8 +5,8 @@
 | 절 | 문서와 코드 |
 |---|---|
 | 10-1 | docs/01~03, `python roi.py` |
-| 10-2 | docs/04~06 |
-| 10-3 | docs/07~08, `python exp_final.py gpt-6.2-sol quality 1`, `python latency.py` |
+| 10-2 | docs/04~06, `python latency.py` |
+| 10-3 | docs/07~08, `python exp_final.py gpt-6.2-sol quality 1` |
 | 10-4 | docs/09~11, `python risk_cost.py` |
 | 10-5 | docs/12~14 |
 | 10-6 | docs/15, `python trace.py` |
