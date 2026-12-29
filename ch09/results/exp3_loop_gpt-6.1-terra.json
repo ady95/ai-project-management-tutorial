@@ -1,0 +1,727 @@
+[
+ {
+  "n": 0,
+  "history": [
+   5
+  ],
+  "code": "# rules.py\nimport datetime\n\n# 공휴일을 계산하는 표준 라이브러리는 없으므로 2026년 대한민국 공휴일을\n# 명시합니다. 다른 연도에 사용하려면 해당 연도의 공휴일을 추가해야 합니다.\nHOLIDAYS = {\n    datetime.date(2026, 1, 1),\n    datetime.date(2026, 2, 16),\n    datetime.date(2026, 2, 17),\n    datetime.date(2026, 2, 18),\n    datetime.date(2026, 3, 1),\n    datetime.date(2026, 3, 2),\n    datetime.date(2026, 5, 5),\n    datetime.date(2026, 5, 24),\n    datetime.date(2026, 5, 25),\n    datetime.date(2026, 6, 3),\n    datetime.date(2026, 6, 6),\n    datetime.date(2026, 8, 15),\n    datetime.date(2026, 8, 17),\n    datetime.date(2026, 9, 24),\n    datetime.date(2026, 9, 25),\n    datetime.date(2026, 9, 26),\n    datetime.date(2026, 10, 3),\n    datetime.date(2026, 10, 5),\n    datetime.date(2026, 10, 9),\n    datetime.date(2026, 12, 25),\n}\nSUPPORTED_HOLIDAY_YEARS = {2026}\n\n\ndef _business_day(day: datetime.date) -> bool:\n    if day.year not in SUPPORTED_HOLIDAY_YEARS:\n        raise ValueError(f\"{day.year}년 공휴일 정보가 없습니다.\")\n    return day.weekday() < 5 and day not in HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다. 시각은 쇼핑몰 현지 시각이다.\"\"\"\n    day = paid.date()\n    if _business_day(day) and paid.time() < datetime.time(14):\n        return day\n\n    day += datetime.timedelta(days=1)\n    while not _business_day(day):\n        day += datetime.timedelta(days=1)\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"예정일 다음 날부터 오늘까지 지난 영업일이 3일을 초과하면 보상한다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    count = 0\n    day = expected\n    while day < today:\n        day += datetime.timedelta(days=1)\n        if _business_day(day):\n            count += 1\n            if count > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 배송비를 돌려준다. 반품할 수 없으면 None을 돌려준다.\"\"\"\n    if reason not in {\"변심\", \"불량\"}:\n        raise ValueError('reason은 \"변심\" 또는 \"불량\"이어야 합니다.')\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    # 사진 첨부 및 상품 가치 훼손 여부는 입력에 없어 확인할 수 없다.\n    # 불량에는 할인·품목 제한보다 일반 불량 규정을 우선 적용한다.\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in {\"속옷\", \"양말\", \"수영복\", \"주문 제작\"}:\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    # 복수 기간 제한이 적용되면 더 짧은 기간을 적용한다.\n    limit = 7 if category == \"해외 직구\" else 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if elapsed > limit:\n        return None\n\n    # 국제 반송비는 월 1회 무료 혜택과 별도로 고객이 부담한다고 가정한다.\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": false,
+    "got": "'2026-12-23'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": false,
+    "got": "ValueError: 2027년 공휴일 정보가 없습니다."
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  }
+ },
+ {
+  "n": 1,
+  "history": [
+   5
+  ],
+  "code": "# rules.py\nimport datetime\n\n# 공휴일 데이터는 2026년 대한민국 기준입니다.\n# 다른 연도는 공휴일 정보를 확인할 수 없어 명시적으로 거부합니다.\n_HOLIDAYS = {\n    2026: {\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 2, 16),\n        datetime.date(2026, 2, 17),\n        datetime.date(2026, 2, 18),\n        datetime.date(2026, 3, 1),\n        datetime.date(2026, 3, 2),\n        datetime.date(2026, 5, 5),\n        datetime.date(2026, 5, 24),\n        datetime.date(2026, 5, 25),\n        datetime.date(2026, 6, 3),\n        datetime.date(2026, 6, 6),\n        datetime.date(2026, 8, 15),\n        datetime.date(2026, 8, 17),\n        datetime.date(2026, 9, 24),\n        datetime.date(2026, 9, 25),\n        datetime.date(2026, 9, 26),\n        datetime.date(2026, 10, 3),\n        datetime.date(2026, 10, 5),\n        datetime.date(2026, 10, 9),\n        datetime.date(2026, 12, 25),\n    }\n}\n\n_ONE_DAY = datetime.timedelta(days=1)\n\n\ndef _business_day(day: datetime.date) -> bool:\n    if day.year not in _HOLIDAYS:\n        raise ValueError(f\"{day.year}년 공휴일 데이터가 없습니다.\")\n    return day.weekday() < 5 and day not in _HOLIDAYS[day.year]\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\n\n    paid의 날짜와 시각은 쇼핑몰 현지 시각으로 해석한다.\n    \"\"\"\n    day = paid.date()\n    before_cutoff = (paid.hour, paid.minute, paid.second, paid.microsecond) < (\n        14, 0, 0, 0\n    )\n    if _business_day(day) and before_cutoff:\n        return day\n\n    day += _ONE_DAY\n    while not _business_day(day):\n        day += _ONE_DAY\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"배송 예정일 다음 날부터 오늘까지의 지연 영업일을 계산한다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    day = expected\n    business_days = 0\n    while day < today:\n        day += _ONE_DAY\n        if _business_day(day):\n            business_days += 1\n            if business_days > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 배송비를 반환한다.\n\n    받은 날과 신청일의 날짜 차이를 기간으로 계산한다.\n    상품 가치 훼손, 사진 첨부, 묶음 전체 반품 여부는 입력에 없으므로\n    확인할 수 없다. 개봉 자체는 향수를 제외하고 가치 훼손으로 간주하지 않는다.\n\n    해외 직구와 다른 규정이 겹칠 때는 다음과 같이 해석한다.\n    - 불량: 일반 불량 규정 적용\n    - 변심: 7일 제한과 25,000원 적용; 50% 이상 할인이면 5일 제한\n    - 골드 무료 반품은 해외 직구에도 적용\n    \"\"\"\n    if reason not in (\"변심\", \"불량\"):\n        raise ValueError('reason은 \"변심\" 또는 \"불량\"이어야 합니다.')\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        raise ValueError(\"신청일은 상품을 받은 날보다 빠를 수 없습니다.\")\n\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in (\"속옷\", \"양말\", \"수영복\", \"주문 제작\"):\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 7 if category == \"해외 직구\" else 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if elapsed > limit:\n        return None\n\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 25000 if category == \"해외 직구\" else 6400\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": false,
+    "got": "'2026-12-23'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": false,
+    "got": "ValueError: 2027년 공휴일 데이터가 없습니다."
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": false,
+    "got": "0"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  }
+ },
+ {
+  "n": 2,
+  "history": [
+   5
+  ],
+  "code": "# rules.py\nimport datetime\n\n# 공휴일은 연도별로 추가해야 합니다. 주말과 아래 날짜만 영업일에서 제외합니다.\n# 음력 공휴일, 대체공휴일, 임시공휴일은 자동 계산하지 않습니다.\nHOLIDAYS: set[datetime.date] = {\n    datetime.date(2026, 12, 25),\n}\n\n\ndef _business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and day not in HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다. 시각은 쇼핑몰 현지 시각으로 간주한다.\"\"\"\n    day = paid.date()\n    if not _business_day(day) or paid.time().replace(tzinfo=None) >= datetime.time(14):\n        day += datetime.timedelta(days=1)\n\n    while not _business_day(day):\n        day += datetime.timedelta(days=1)\n    return day\n\n\ndef delay_points(expected: datetime.date, today: datetime.date, disaster: bool) -> int:\n    \"\"\"배송 예정일 다음 날부터 지난 영업일이 3일을 초과하면 보상한다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    count = 0\n    day = expected\n    while day < today:\n        day += datetime.timedelta(days=1)\n        if _business_day(day):\n            count += 1\n            if count > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 배송비를 돌려준다. 반품할 수 없으면 None을 돌려준다.\n\n    날짜 차이는 수령일을 0일째로 계산한다.\n    상품 가치 훼손과 불량 사진 첨부 여부는 입력에 없어 판단하지 않는다.\n    해외 직구 불량은 일반 불량 규정, 골드 혜택은 해외 반송비에도\n    적용한다고 가정한다.\n    \"\"\"\n    days = (today - received).days\n    if days < 0:\n        return None\n\n    if reason == \"불량\":\n        return 0 if days <= 45 else None\n    if reason != \"변심\":\n        raise ValueError('reason은 \"변심\" 또는 \"불량\"이어야 합니다.')\n\n    category = item[\"category\"]\n    if category in {\"속옷\", \"양말\", \"수영복\", \"주문 제작\"}:\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 10\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if days > limit:\n        return None\n\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 25000 if category == \"해외 직구\" else 6400\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": false,
+    "got": "'2026-12-23'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": false,
+    "got": "'2027-01-01'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": false,
+    "got": "0"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  }
+ },
+ {
+  "n": 3,
+  "history": [
+   5
+  ],
+  "code": "# rules.py\nimport datetime\n\n\n# 표준 라이브러리는 대한민국 공휴일 목록을 제공하지 않습니다.\n# 음력 공휴일, 대체공휴일, 임시공휴일 등은 운영자가 연도별로 추가해야 합니다.\nADDITIONAL_HOLIDAYS: set[datetime.date] = set()\n\n_FIXED_HOLIDAYS = {\n    (1, 1),    # 신정\n    (3, 1),    # 삼일절\n    (5, 5),    # 어린이날\n    (6, 6),    # 현충일\n    (8, 15),   # 광복절\n    (10, 3),   # 개천절\n    (10, 9),   # 한글날\n    (12, 25),  # 성탄절\n}\n\n\ndef _business_day(day: datetime.date) -> bool:\n    return (\n        day.weekday() < 5\n        and (day.month, day.day) not in _FIXED_HOLIDAYS\n        and day not in ADDITIONAL_HOLIDAYS\n    )\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다. 결제 시각은 쇼핑몰 현지 시각으로 간주한다.\"\"\"\n    day = paid.date()\n    if not _business_day(day) or paid.time().replace(tzinfo=None) >= datetime.time(14):\n        day += datetime.timedelta(days=1)\n        while not _business_day(day):\n            day += datetime.timedelta(days=1)\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"예정일 다음 날부터 오늘까지 지난 영업일이 3일을 초과하면 보상한다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    day = expected\n    business_days = 0\n    while day < today:\n        day += datetime.timedelta(days=1)\n        if _business_day(day):\n            business_days += 1\n            if business_days > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 배송비를 반환한다. 반환 불가 시 None.\"\"\"\n    if reason not in {\"변심\", \"불량\"}:\n        raise ValueError('reason은 \"변심\" 또는 \"불량\"이어야 합니다.')\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    # 불량에는 일반 불량 규정을 적용한다. 사진 첨부 여부는 입력에 없어 검사하지 않는다.\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in {\"속옷\", \"양말\", \"수영복\", \"주문 제작\"}:\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    # 해외 직구와 할인 규정이 겹치면 더 짧은 기간을 적용한다.\n    limit = 10\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if elapsed > limit:\n        return None\n\n    # 국제 반송비는 별도 비용으로 보아 골드 무료 반품에서 제외한다.\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n\n\n# 상품 가치 훼손, 묶음의 부분 반품 여부는 입력에 없어 검사할 수 없다.\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": false,
+    "got": "'2026-12-23'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": true,
+    "got": "'2027-01-04'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  }
+ },
+ {
+  "n": 4,
+  "history": [
+   5
+  ],
+  "code": "# rules.py\nimport datetime\n\n\ndef _is_holiday(day: datetime.date) -> bool:\n    # 공휴일은 해마다 달라지므로 운영 시 공식 공휴일 목록을 추가해야 한다.\n    # 아래에는 주어진 예시에 필요한 공휴일을 포함한다.\n    holidays = {datetime.date(2026, 12, 25)}\n    return day in holidays\n\n\ndef _is_business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and not _is_holiday(day)\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\"\"\"\n    day = paid.date()\n    if _is_business_day(day) and paid.time() < datetime.time(14):\n        return day\n\n    day += datetime.timedelta(days=1)\n    while not _is_business_day(day):\n        day += datetime.timedelta(days=1)\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"배송 예정일과 오늘 날짜로 지연 보상 포인트를 돌려준다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    business_days = 0\n    day = expected\n    while day < today:\n        day += datetime.timedelta(days=1)\n        if _is_business_day(day):\n            business_days += 1\n            if business_days > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품할 때 고객이 낼 배송비를 돌려준다. 반품할 수 없으면 None.\"\"\"\n    if reason not in (\"변심\", \"불량\"):\n        raise ValueError(\"reason은 '변심' 또는 '불량'이어야 합니다.\")\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    category = item[\"category\"]\n\n    # 불량은 일반 불량 규정을 우선 적용한다.\n    # 사진 첨부 여부는 입력에 없으므로 이 함수에서 확인할 수 없다.\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    if category in (\"속옷\", \"양말\", \"수영복\", \"주문 제작\"):\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    # 여러 기간 제한이 겹치면 더 짧은 기간을 적용한다.\n    limit = 10\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if elapsed > limit:\n        return None\n\n    # 해외 반송비와 골드 혜택이 겹치는 경우 규정이 명시적이지 않아\n    # 해외 반송비를 우선 적용한다.\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n\n\n# 상품 가치 훼손 및 묶음 상품의 전체 반품 여부는 입력에 없어 확인할 수 없다.\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": false,
+    "got": "'2026-12-23'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": false,
+    "got": "'2027-01-01'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  }
+ }
+]

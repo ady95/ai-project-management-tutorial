@@ -1,0 +1,777 @@
+[
+ {
+  "level": "ask",
+  "n": 0,
+  "code": "# 쇼핑몰의 구체적인 계산 규정이 제공되지 않아 구현할 수 없습니다.\n# 다음 규정을 알려 주세요.\n#\n# 1. 출고일: 결제 마감 시각, 주말·공휴일 처리 방식\n# 2. 지연 보상: 지연일 계산 방식, 포인트 지급 기준, 천재지변 예외\n# 3. 반품: 신청 가능 기간, 사유·상품별 제한, 배송비,\n#    할인율·골드 등급·월 무료 반품 사용 여부에 따른 조건\n",
+  "tests": "# 검증할 rules.py의 구현과 쇼핑몰 규정이 제공되지 않았습니다.\n# 두 내용을 알려 주시면 각 테스트 함수에서 한 가지씩 assert로 확인하는\n# 테스트를 작성할 수 있습니다.\n",
+  "hidden": {
+   "T01": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T02": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T03": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T04": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T05": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T06": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T07": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T08": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'ship_date'"
+   },
+   "T09": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'delay_points'"
+   },
+   "T10": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'delay_points'"
+   },
+   "T11": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'delay_points'"
+   },
+   "T12": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'delay_points'"
+   },
+   "T13": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'delay_points'"
+   },
+   "T14": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'delay_points'"
+   },
+   "T15": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T16": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T17": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T18": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T19": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T20": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T21": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T22": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T23": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T24": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T25": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T26": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T27": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T28": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T29": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T30": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T31": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T32": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T33": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   },
+   "T34": {
+    "ok": false,
+    "got": "AttributeError: module 'rules' has no attribute 'return_fee'"
+   }
+  },
+  "own": {
+   "passed": 0,
+   "total": 0,
+   "failed": []
+  },
+  "usage": {
+   "in": 275,
+   "out": 156,
+   "sec": 4.101151100003335,
+   "calls": 1
+  }
+ },
+ {
+  "level": "ask",
+  "n": 1,
+  "code": "```text\n쇼핑몰의 구체적인 규정이 제공되지 않아 함수를 정확하게 구현할 수 없습니다.\n다음 기준을 알려 주세요.\n\n1. 출고일: 당일 출고 마감 시각, 주말·공휴일 처리 방법\n2. 지연 보상: 지연일 계산 방법, 일수별 포인트, 천재지변 시 처리 방법\n3. 반품: 신청 기한, 사유·품목·개봉·할인율에 따른 제한\n4. 반품 배송비: 사유별 금액, 골드 등급 무료 반품 조건 및 적용 범위\n```",
+  "tests": "# 예상 결과를 검증하려면 출고일, 지연 보상, 반품 가능 여부 및\n# 반품 배송비에 관한 쇼핑몰 규정이 필요합니다. 규정을 알려 주세요.\n",
+  "hidden": {
+   "T01": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T02": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T03": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T04": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T05": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T06": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T07": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T08": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T09": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T10": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T11": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T12": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T13": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T14": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T15": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T16": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T17": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T18": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T19": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T20": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T21": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T22": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T23": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T24": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T25": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T26": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T27": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T28": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T29": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T30": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T31": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T32": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T33": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T34": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   }
+  },
+  "own": {
+   "passed": 0,
+   "total": 0,
+   "error": "문법 오류: invalid syntax"
+  },
+  "usage": {
+   "in": 275,
+   "out": 167,
+   "sec": 5.5878661000024294,
+   "calls": 1
+  }
+ },
+ {
+  "level": "ask",
+  "n": 2,
+  "code": "```text\n구현에 필요한 쇼핑몰 규정이 제공되지 않았습니다. 다음 기준을 알려 주세요.\n\n1. 출고일: 결제 마감 시각, 주말·공휴일 처리\n2. 지연 보상: 지연일 계산법, 일별 포인트와 상한, 천재지변 시 처리\n3. 반품: 접수 가능 기간, 사유·상품별 반품 제한, 배송비와 무료 반품 조건\n4. 할인율과 회원 등급이 반품 가능 여부 또는 배송비에 미치는 영향\n```",
+  "tests": "```text\n정확한 테스트를 작성하려면 출고일·지연 보상·반품 배송비에 관한 쇼핑몰 규정과 확인할 rules.py 코드가 필요합니다. 이를 제공해 주세요.\n```",
+  "hidden": {
+   "T01": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T02": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T03": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T04": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T05": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T06": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T07": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T08": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T09": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T10": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T11": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T12": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T13": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T14": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T15": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T16": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T17": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T18": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T19": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T20": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T21": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T22": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T23": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T24": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T25": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T26": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T27": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T28": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T29": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T30": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T31": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T32": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T33": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T34": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   }
+  },
+  "own": {
+   "passed": 0,
+   "total": 0,
+   "error": "문법 오류: invalid syntax"
+  },
+  "usage": {
+   "in": 275,
+   "out": 149,
+   "sec": 3.801383199999691,
+   "calls": 1
+  }
+ },
+ {
+  "level": "ask",
+  "n": 3,
+  "code": "```text\n규정이 제시되지 않아 계산 기준을 정할 수 없습니다. 다음을 알려 주세요.\n\n- 출고 마감 시각, 주말·공휴일 처리 기준\n- 지연 일수별 보상 포인트와 천재지변 적용 기준\n- 반품 가능 기간, 사유·상품별 제한 및 배송비\n- 할인율, 골드 등급, 월 무료 반품 사용 여부에 따른 예외\n```",
+  "tests": "# 출고, 지연 보상, 반품 규정이 제시되지 않아 예상 결과를\n# 확정할 수 없습니다. 규정과 rules.py를 제공해 주세요.\nimport rules\n",
+  "hidden": {
+   "T01": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T02": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T03": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T04": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T05": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T06": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T07": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T08": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T09": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T10": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T11": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T12": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T13": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T14": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T15": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T16": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T17": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T18": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T19": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T20": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T21": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T22": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T23": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T24": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T25": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T26": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T27": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T28": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T29": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T30": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T31": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T32": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T33": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T34": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   }
+  },
+  "own": {
+   "passed": 0,
+   "total": 0,
+   "error": "문법 오류: invalid syntax"
+  },
+  "usage": {
+   "in": 275,
+   "out": 126,
+   "sec": 3.6526684000054956,
+   "calls": 1
+  }
+ },
+ {
+  "level": "ask",
+  "n": 4,
+  "code": "```text\n출고일 산정 기준, 지연 보상 포인트 기준과 천재지변 예외,\n반품 가능 기간·상품별 제한·배송비 및 무료 반품 조건을 알려주세요.\n```;\n",
+  "tests": "import datetime\n\nimport rules\n\n\ndef test_ship_date_returns_date():\n    result = rules.ship_date(datetime.datetime(2025, 1, 6, 10, 0))\n    assert type(result) is datetime.date\n\n\ndef test_delay_points_returns_int():\n    result = rules.delay_points(\n        datetime.date(2025, 1, 6),\n        datetime.date(2025, 1, 7),\n        False,\n    )\n    assert type(result) is int\n\n\ndef test_return_fee_returns_int_or_none():\n    item = {\n        \"category\": \"일반\",\n        \"opened\": False,\n        \"discount\": 0,\n        \"gold\": False,\n        \"free_used\": False,\n    }\n    result = rules.return_fee(\n        datetime.date(2025, 1, 6),\n        datetime.date(2025, 1, 7),\n        \"변심\",\n        item,\n    )\n    assert result is None or type(result) is int\n",
+  "hidden": {
+   "T01": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T02": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T03": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T04": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T05": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T06": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T07": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T08": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T09": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T10": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T11": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T12": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T13": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T14": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T15": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T16": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T17": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T18": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T19": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T20": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T21": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T22": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T23": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T24": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T25": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T26": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T27": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T28": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T29": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T30": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T31": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T32": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T33": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   },
+   "T34": {
+    "ok": false,
+    "got": "문법 오류: invalid syntax"
+   }
+  },
+  "own": {
+   "passed": 0,
+   "total": 0,
+   "error": "문법 오류: invalid syntax"
+  },
+  "usage": {
+   "in": 275,
+   "out": 81,
+   "sec": 2.8066588000001502,
+   "calls": 1
+  }
+ }
+]

@@ -1,0 +1,777 @@
+[
+ {
+  "level": "spec",
+  "n": 0,
+  "code": "import datetime\n\n\n_HOLIDAYS = {\n    datetime.date(2026, 12, 25),\n    datetime.date(2027, 1, 1),\n}\n_ONE_DAY = datetime.timedelta(days=1)\n\n\ndef _is_business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and day not in _HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\"\"\"\n    day = paid.date()\n    if not _is_business_day(day) or paid.time() > datetime.time(14, 0):\n        day += _ONE_DAY\n    while not _is_business_day(day):\n        day += _ONE_DAY\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"배송 예정일과 오늘 날짜로 지연 보상 포인트를 돌려준다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    day = expected\n    business_days = 0\n    while day < today:\n        day += _ONE_DAY\n        if _is_business_day(day):\n            business_days += 1\n            if business_days >= 4:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 시 고객 부담 배송비를 돌려준다. 반품할 수 없으면 None.\"\"\"\n    if reason not in {\"변심\", \"불량\"}:\n        raise ValueError(\"reason은 '변심' 또는 '불량'이어야 합니다.\")\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in {\"속옷\", \"양말\", \"수영복\", \"주문 제작\"}:\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n    if elapsed > limit:\n        return None\n\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n",
+  "tests": "import datetime\n\nimport rules\n\n\ndef test_ship_before_cutoff_on_business_day():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 13, 59)) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_at_cutoff_on_business_day():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0)) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_after_cutoff_skips_holiday_and_weekend():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 15, 0)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_after_cutoff_by_one_microsecond():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0, 0, 1)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_weekend():\n    assert rules.ship_date(datetime.datetime(2026, 12, 26, 10, 0)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_holiday():\n    assert rules.ship_date(datetime.datetime(2027, 1, 1, 10, 0)) == datetime.date(2027, 1, 4)\n\n\ndef test_delay_three_business_days():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 28), False) == 0\n\n\ndef test_delay_four_business_days():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), False) == 2000\n\n\ndef test_delay_disaster_exemption():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), True) == 0\n\n\ndef test_delay_today_before_expected():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 21), False) == 0\n\n\ndef test_delay_today_equals_expected():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 22), False) == 0\n\n\ndef _item(**overrides):\n    item = {\n        \"category\": \"일반\",\n        \"opened\": False,\n        \"discount\": 0,\n        \"gold\": False,\n        \"free_used\": False,\n    }\n    item.update(overrides)\n    return item\n\n\ndef test_return_on_received_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item()) == 6400\n\n\ndef test_return_before_received_day():\n    assert rules.return_fee(datetime.date(2026, 1, 2), datetime.date(2026, 1, 1), \"변심\", _item()) is None\n\n\ndef test_return_regular_last_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 11), \"변심\", _item()) == 6400\n\n\ndef test_return_regular_after_deadline():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 12), \"변심\", _item()) is None\n\n\ndef test_return_discount_50_last_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 6), \"변심\", _item(discount=50)) == 6400\n\n\ndef test_return_discount_50_after_deadline():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 7), \"변심\", _item(discount=50)) is None\n\n\ndef test_return_discount_49_uses_regular_deadline():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 11), \"변심\", _item(discount=49)) == 6400\n\n\ndef test_return_overseas_last_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 8), \"변심\", _item(category=\"해외 직구\")) == 25000\n\n\ndef test_return_overseas_after_deadline():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 9), \"변심\", _item(category=\"해외 직구\")) is None\n\n\ndef test_return_overseas_discount_uses_shorter_deadline():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 7), \"변심\", _item(category=\"해외 직구\", discount=50)) is None\n\n\ndef test_return_overseas_discount_last_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 6), \"변심\", _item(category=\"해외 직구\", discount=50)) == 25000\n\n\ndef test_return_underwear_not_allowed():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"속옷\")) is None\n\n\ndef test_return_socks_not_allowed():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"양말\")) is None\n\n\ndef test_return_swimwear_not_allowed():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"수영복\")) is None\n\n\ndef test_return_custom_item_not_allowed():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"주문 제작\")) is None\n\n\ndef test_return_opened_perfume_not_allowed():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"향수\", opened=True)) is None\n\n\ndef test_return_unopened_perfume_allowed():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"향수\")) == 6400\n\n\ndef test_return_gold_free():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(gold=True)) == 0\n\n\ndef test_return_gold_free_already_used():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(gold=True, free_used=True)) == 6400\n\n\ndef test_return_gold_overseas_not_free():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item(category=\"해외 직구\", gold=True)) == 25000\n\n\ndef test_defective_return_on_last_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item()) == 0\n\n\ndef test_defective_return_after_deadline():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 16), \"불량\", _item()) is None\n\n\ndef test_defective_overseas_discount_is_free():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item(category=\"해외 직구\", discount=50)) == 0\n\n\ndef test_defective_opened_perfume_is_returnable():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item(category=\"향수\", opened=True)) == 0\n\n\ndef test_defective_underwear_is_returnable():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item(category=\"속옷\")) == 0\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": true,
+    "got": "'2027-01-04'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  },
+  "own": {
+   "passed": 36,
+   "total": 36,
+   "failed": []
+  },
+  "usage": {
+   "in": 1376,
+   "out": 555,
+   "sec": 11.185155300001497,
+   "calls": 1
+  }
+ },
+ {
+  "level": "spec",
+  "n": 1,
+  "code": "# rules.py\nimport datetime\n\n\n_HOLIDAYS = {\n    datetime.date(2026, 12, 25),\n    datetime.date(2027, 1, 1),\n}\n_ONE_DAY = datetime.timedelta(days=1)\n\n\ndef _business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and day not in _HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\"\"\"\n    day = paid.date()\n    if not _business_day(day) or paid.time() > datetime.time(14, 0):\n        day += _ONE_DAY\n    while not _business_day(day):\n        day += _ONE_DAY\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"배송 예정일과 오늘 날짜로 지연 보상 포인트를 돌려준다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    day = expected\n    business_days = 0\n    while day < today:\n        day += _ONE_DAY\n        if _business_day(day):\n            business_days += 1\n            if business_days > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 시 고객 부담 배송비를 돌려준다. 반품할 수 없으면 None.\"\"\"\n    if reason not in (\"변심\", \"불량\"):\n        raise ValueError(\"reason은 '변심' 또는 '불량'이어야 합니다.\")\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in (\"속옷\", \"양말\", \"수영복\", \"주문 제작\"):\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n\n    if elapsed > limit:\n        return None\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n",
+  "tests": "import datetime\n\nimport rules\n\n\ndef test_ship_date_before_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 13, 59)) == datetime.date(\n        2026, 12, 24\n    )\n\n\ndef test_ship_date_at_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0)) == datetime.date(\n        2026, 12, 24\n    )\n\n\ndef test_ship_date_after_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0, 1)) == datetime.date(\n        2026, 12, 28\n    )\n\n\ndef test_ship_date_on_weekend():\n    assert rules.ship_date(datetime.datetime(2026, 12, 26, 10, 0)) == datetime.date(\n        2026, 12, 28\n    )\n\n\ndef test_ship_date_on_holiday():\n    assert rules.ship_date(datetime.datetime(2027, 1, 1, 10, 0)) == datetime.date(\n        2027, 1, 4\n    )\n\n\ndef test_delay_points_on_third_business_day():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 28), False\n    ) == 0\n\n\ndef test_delay_points_on_fourth_business_day():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), False\n    ) == 2000\n\n\ndef test_delay_points_excludes_new_year_holiday():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 28), datetime.date(2027, 1, 4), False\n    ) == 2000\n\n\ndef test_delay_points_during_disaster():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), True\n    ) == 0\n\n\ndef test_delay_points_before_expected_date():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 21), False\n    ) == 0\n\n\ndef test_delay_points_on_expected_date():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 22), False\n    ) == 0\n\n\ndef _item(**changes):\n    item = {\n        \"category\": \"일반\",\n        \"opened\": False,\n        \"discount\": 0,\n        \"gold\": False,\n        \"free_used\": False,\n    }\n    item.update(changes)\n    return item\n\n\ndef test_return_on_received_date():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item()\n    ) == 6400\n\n\ndef test_return_before_received_date():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 2), datetime.date(2026, 1, 1), \"변심\", _item()\n    ) is None\n\n\ndef test_return_on_tenth_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 11), \"변심\", _item()\n    ) == 6400\n\n\ndef test_return_after_tenth_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 12), \"변심\", _item()\n    ) is None\n\n\ndef test_defective_return_on_forty_fifth_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item()\n    ) == 0\n\n\ndef test_defective_return_after_forty_fifth_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 2, 16), \"불량\", _item()\n    ) is None\n\n\ndef test_defective_overseas_discounted_item():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 2, 15),\n        \"불량\",\n        _item(category=\"해외 직구\", discount=50),\n    ) == 0\n\n\ndef test_defective_restricted_item():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"불량\",\n        _item(category=\"속옷\", opened=True),\n    ) == 0\n\n\ndef test_underwear_cannot_be_returned_for_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"속옷\"),\n    ) is None\n\n\ndef test_socks_cannot_be_returned_for_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"양말\"),\n    ) is None\n\n\ndef test_swimwear_cannot_be_returned_for_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"수영복\"),\n    ) is None\n\n\ndef test_custom_item_cannot_be_returned_for_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"주문 제작\"),\n    ) is None\n\n\ndef test_opened_perfume_cannot_be_returned_for_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"향수\", opened=True),\n    ) is None\n\n\ndef test_unopened_perfume_can_be_returned():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"향수\", opened=False),\n    ) == 6400\n\n\ndef test_discounted_return_on_fifth_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 6),\n        \"변심\",\n        _item(discount=50),\n    ) == 6400\n\n\ndef test_discounted_return_after_fifth_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 7),\n        \"변심\",\n        _item(discount=50),\n    ) is None\n\n\ndef test_discount_below_fifty_percent_uses_standard_period():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 11),\n        \"변심\",\n        _item(discount=49),\n    ) == 6400\n\n\ndef test_overseas_return_on_seventh_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 8),\n        \"변심\",\n        _item(category=\"해외 직구\"),\n    ) == 25000\n\n\ndef test_overseas_return_after_seventh_day():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 9),\n        \"변심\",\n        _item(category=\"해외 직구\"),\n    ) is None\n\n\ndef test_discounted_overseas_return_uses_shorter_period():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 7),\n        \"변심\",\n        _item(category=\"해외 직구\", discount=50),\n    ) is None\n\n\ndef test_gold_first_return_is_free():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(gold=True, free_used=False),\n    ) == 0\n\n\ndef test_gold_after_free_return_is_used():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(gold=True, free_used=True),\n    ) == 6400\n\n\ndef test_gold_overseas_return_is_not_free():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1),\n        datetime.date(2026, 1, 2),\n        \"변심\",\n        _item(category=\"해외 직구\", gold=True, free_used=False),\n    ) == 25000\n\n\ndef test_invalid_reason_raises_value_error():\n    try:\n        rules.return_fee(\n            datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"기타\", _item()\n        )\n    except ValueError:\n        raised = True\n    else:\n        raised = False\n    assert raised\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": true,
+    "got": "'2027-01-04'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  },
+  "own": {
+   "passed": 35,
+   "total": 35,
+   "failed": []
+  },
+  "usage": {
+   "in": 1376,
+   "out": 553,
+   "sec": 11.23931640000228,
+   "calls": 1
+  }
+ },
+ {
+  "level": "spec",
+  "n": 2,
+  "code": "# rules.py\nimport datetime\n\n_HOLIDAYS = {\n    datetime.date(2026, 12, 25),\n    datetime.date(2027, 1, 1),\n}\n_ONE_DAY = datetime.timedelta(days=1)\n\n\ndef _business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and day not in _HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\"\"\"\n    day = paid.date()\n    if not _business_day(day) or paid.time() > datetime.time(14, 0):\n        day += _ONE_DAY\n    while not _business_day(day):\n        day += _ONE_DAY\n    return day\n\n\ndef delay_points(expected: datetime.date, today: datetime.date, disaster: bool) -> int:\n    \"\"\"배송 예정일과 오늘 날짜로 지연 보상 포인트를 돌려준다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    day = expected\n    business_days = 0\n    while day < today:\n        day += _ONE_DAY\n        if _business_day(day):\n            business_days += 1\n            if business_days >= 4:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품할 때 고객이 낼 배송비를 돌려준다. 반품할 수 없으면 None.\"\"\"\n    if reason not in (\"변심\", \"불량\"):\n        raise ValueError('reason은 \"변심\" 또는 \"불량\"이어야 합니다.')\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in (\"속옷\", \"양말\", \"수영복\", \"주문 제작\"):\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n    if elapsed > limit:\n        return None\n\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n",
+  "tests": "import datetime\n\nimport rules\n\n\ndef item(category=\"일반\", opened=False, discount=0, gold=False, free_used=False):\n    return {\n        \"category\": category,\n        \"opened\": opened,\n        \"discount\": discount,\n        \"gold\": gold,\n        \"free_used\": free_used,\n    }\n\n\ndef test_ship_weekday_before_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 13, 59)) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_exactly_at_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0)) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_after_cutoff_skips_holiday_and_weekend():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 15, 0)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_one_microsecond_after_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0, 0, 1)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_weekend():\n    assert rules.ship_date(datetime.datetime(2026, 12, 26, 10, 0)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_holiday():\n    assert rules.ship_date(datetime.datetime(2027, 1, 1, 10, 0)) == datetime.date(2027, 1, 4)\n\n\ndef test_delay_three_business_days():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 28), False) == 0\n\n\ndef test_delay_four_business_days():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), False) == 2000\n\n\ndef test_delay_disaster():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), True) == 0\n\n\ndef test_delay_today_is_expected_date():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 22), False) == 0\n\n\ndef test_delay_today_before_expected():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 21), False) == 0\n\n\ndef test_return_on_received_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", item()) == 6400\n\n\ndef test_return_before_received_day():\n    assert rules.return_fee(datetime.date(2026, 1, 2), datetime.date(2026, 1, 1), \"변심\", item()) is None\n\n\ndef test_return_change_of_mind_on_day_ten():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 11), \"변심\", item()) == 6400\n\n\ndef test_return_change_of_mind_after_day_ten():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 12), \"변심\", item()) is None\n\n\ndef test_return_defective_on_day_45():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", item()) == 0\n\n\ndef test_return_defective_after_day_45():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 16), \"불량\", item()) is None\n\n\ndef test_return_defective_overseas_discounted():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 2, 15),\n        \"불량\", item(category=\"해외 직구\", discount=50)\n    ) == 0\n\n\ndef test_return_defective_underwear():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"불량\", item(category=\"속옷\")\n    ) == 0\n\n\ndef test_return_underwear_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"속옷\")\n    ) is None\n\n\ndef test_return_socks_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"양말\")\n    ) is None\n\n\ndef test_return_swimwear_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"수영복\")\n    ) is None\n\n\ndef test_return_custom_made_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"주문 제작\")\n    ) is None\n\n\ndef test_return_opened_perfume_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"향수\", opened=True)\n    ) is None\n\n\ndef test_return_unopened_perfume_change_of_mind():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"향수\", opened=False)\n    ) == 6400\n\n\ndef test_return_discounted_on_day_five():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 6),\n        \"변심\", item(discount=50)\n    ) == 6400\n\n\ndef test_return_discounted_on_day_six():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 7),\n        \"변심\", item(discount=50)\n    ) is None\n\n\ndef test_return_discount_below_threshold_on_day_ten():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 11),\n        \"변심\", item(discount=49)\n    ) == 6400\n\n\ndef test_return_overseas_on_day_seven():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 8),\n        \"변심\", item(category=\"해외 직구\")\n    ) == 25000\n\n\ndef test_return_overseas_after_day_seven():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 9),\n        \"변심\", item(category=\"해외 직구\")\n    ) is None\n\n\ndef test_return_discounted_overseas_uses_shorter_period():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 7),\n        \"변심\", item(category=\"해외 직구\", discount=50)\n    ) is None\n\n\ndef test_return_gold_free():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(gold=True, free_used=False)\n    ) == 0\n\n\ndef test_return_gold_free_already_used():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(gold=True, free_used=True)\n    ) == 6400\n\n\ndef test_return_overseas_gold_not_free():\n    assert rules.return_fee(\n        datetime.date(2026, 1, 1), datetime.date(2026, 1, 2),\n        \"변심\", item(category=\"해외 직구\", gold=True, free_used=False)\n    ) == 25000\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": true,
+    "got": "'2027-01-04'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  },
+  "own": {
+   "passed": 34,
+   "total": 34,
+   "failed": []
+  },
+  "usage": {
+   "in": 1376,
+   "out": 553,
+   "sec": 10.97816359999706,
+   "calls": 1
+  }
+ },
+ {
+  "level": "spec",
+  "n": 3,
+  "code": "# rules.py\nimport datetime\n\n_HOLIDAYS = {\n    datetime.date(2026, 12, 25),\n    datetime.date(2027, 1, 1),\n}\n_ONE_DAY = datetime.timedelta(days=1)\n\n\ndef _is_business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and day not in _HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\"\"\"\n    day = paid.date()\n    if paid.time() > datetime.time(14, 0):\n        day += _ONE_DAY\n\n    while not _is_business_day(day):\n        day += _ONE_DAY\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"배송 예정일과 오늘 날짜로 지연 보상 포인트를 돌려준다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    count = 0\n    day = expected\n    while day < today:\n        day += _ONE_DAY\n        if _is_business_day(day):\n            count += 1\n            if count >= 4:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품 시 고객 부담 배송비를 돌려준다. 반품할 수 없으면 None.\"\"\"\n    if reason not in (\"변심\", \"불량\"):\n        raise ValueError(\"reason은 '변심' 또는 '불량'이어야 합니다.\")\n\n    elapsed = (today - received).days\n    if elapsed < 0:\n        return None\n\n    if reason == \"불량\":\n        return 0 if elapsed <= 45 else None\n\n    category = item[\"category\"]\n    if category in (\"속옷\", \"양말\", \"수영복\", \"주문 제작\"):\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n\n    if elapsed > limit:\n        return None\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n",
+  "tests": "import datetime\n\nimport rules\n\n\ndef test_ship_before_cutoff_on_weekday():\n    paid = datetime.datetime(2026, 12, 24, 13, 59)\n    assert rules.ship_date(paid) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_at_cutoff_on_weekday():\n    paid = datetime.datetime(2026, 12, 24, 14, 0)\n    assert rules.ship_date(paid) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_after_cutoff_skips_holiday_and_weekend():\n    paid = datetime.datetime(2026, 12, 24, 14, 0, 1)\n    assert rules.ship_date(paid) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_saturday():\n    paid = datetime.datetime(2026, 12, 26, 10, 0)\n    assert rules.ship_date(paid) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_sunday():\n    paid = datetime.datetime(2026, 12, 27, 10, 0)\n    assert rules.ship_date(paid) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_on_new_year_holiday():\n    paid = datetime.datetime(2027, 1, 1, 10, 0)\n    assert rules.ship_date(paid) == datetime.date(2027, 1, 4)\n\n\ndef test_delay_at_three_business_days():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 28), False\n    ) == 0\n\n\ndef test_delay_at_four_business_days():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), False\n    ) == 2000\n\n\ndef test_delay_disaster_excluded():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), True\n    ) == 0\n\n\ndef test_delay_on_expected_date():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 22), False\n    ) == 0\n\n\ndef test_delay_before_expected_date():\n    assert rules.delay_points(\n        datetime.date(2026, 12, 22), datetime.date(2026, 12, 21), False\n    ) == 0\n\n\ndef _item(**changes):\n    item = {\n        \"category\": \"일반\",\n        \"opened\": False,\n        \"discount\": 0,\n        \"gold\": False,\n        \"free_used\": False,\n    }\n    item.update(changes)\n    return item\n\n\ndef test_change_of_mind_on_receipt_date():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(received, received, \"변심\", _item()) == 6400\n\n\ndef test_change_of_mind_on_day_ten():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received + datetime.timedelta(days=10), \"변심\", _item()\n    ) == 6400\n\n\ndef test_change_of_mind_after_day_ten():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received + datetime.timedelta(days=11), \"변심\", _item()\n    ) is None\n\n\ndef test_return_before_receipt():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received - datetime.timedelta(days=1), \"불량\", _item()\n    ) is None\n\n\ndef test_defective_on_day_forty_five():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received + datetime.timedelta(days=45), \"불량\", _item()\n    ) == 0\n\n\ndef test_defective_after_day_forty_five():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received + datetime.timedelta(days=46), \"불량\", _item()\n    ) is None\n\n\ndef test_defective_overseas_ignores_discount_and_gold():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=45),\n        \"불량\",\n        _item(category=\"해외 직구\", discount=50, gold=True),\n    ) == 0\n\n\ndef test_defective_underwear_can_be_returned():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"불량\", _item(category=\"속옷\", opened=True)\n    ) == 0\n\n\ndef test_underwear_change_of_mind_not_returnable():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(category=\"속옷\")\n    ) is None\n\n\ndef test_socks_change_of_mind_not_returnable():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(category=\"양말\")\n    ) is None\n\n\ndef test_swimwear_change_of_mind_not_returnable():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(category=\"수영복\")\n    ) is None\n\n\ndef test_custom_item_change_of_mind_not_returnable():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(category=\"주문 제작\")\n    ) is None\n\n\ndef test_opened_perfume_change_of_mind_not_returnable():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(category=\"향수\", opened=True)\n    ) is None\n\n\ndef test_unopened_perfume_change_of_mind_returnable():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(category=\"향수\", opened=False)\n    ) == 6400\n\n\ndef test_fifty_percent_discount_on_day_five():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=5),\n        \"변심\",\n        _item(discount=50),\n    ) == 6400\n\n\ndef test_fifty_percent_discount_after_day_five():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=6),\n        \"변심\",\n        _item(discount=50),\n    ) is None\n\n\ndef test_forty_nine_percent_discount_on_day_ten():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=10),\n        \"변심\",\n        _item(discount=49),\n    ) == 6400\n\n\ndef test_overseas_on_day_seven():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=7),\n        \"변심\",\n        _item(category=\"해외 직구\"),\n    ) == 25000\n\n\ndef test_overseas_after_day_seven():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=8),\n        \"변심\",\n        _item(category=\"해외 직구\"),\n    ) is None\n\n\ndef test_discounted_overseas_uses_shorter_deadline():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received + datetime.timedelta(days=6),\n        \"변심\",\n        _item(category=\"해외 직구\", discount=50),\n    ) is None\n\n\ndef test_gold_first_change_of_mind_is_free():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(gold=True, free_used=False)\n    ) == 0\n\n\ndef test_gold_after_free_return_is_used():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received, received, \"변심\", _item(gold=True, free_used=True)\n    ) == 6400\n\n\ndef test_gold_overseas_return_is_not_free():\n    received = datetime.date(2026, 12, 1)\n    assert rules.return_fee(\n        received,\n        received,\n        \"변심\",\n        _item(category=\"해외 직구\", gold=True, free_used=False),\n    ) == 25000\n\n\ndef test_invalid_reason_raises_value_error():\n    received = datetime.date(2026, 12, 1)\n    try:\n        rules.return_fee(received, received, \"기타\", _item())\n    except ValueError:\n        return\n    assert False, \"유효하지 않은 반품 사유에 ValueError가 발생해야 합니다\"\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": true,
+    "got": "'2027-01-04'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  },
+  "own": {
+   "passed": 35,
+   "total": 35,
+   "failed": []
+  },
+  "usage": {
+   "in": 1376,
+   "out": 546,
+   "sec": 10.943390599997656,
+   "calls": 1
+  }
+ },
+ {
+  "level": "spec",
+  "n": 4,
+  "code": "import datetime\n\n\n_HOLIDAYS = {\n    datetime.date(2026, 12, 25),\n    datetime.date(2027, 1, 1),\n}\n_ONE_DAY = datetime.timedelta(days=1)\n\n\ndef _business_day(day: datetime.date) -> bool:\n    return day.weekday() < 5 and day not in _HOLIDAYS\n\n\ndef ship_date(paid: datetime.datetime) -> datetime.date:\n    \"\"\"결제 시각을 받아 출고일을 돌려준다.\"\"\"\n    day = paid.date()\n    if not _business_day(day) or paid.time() > datetime.time(14, 0):\n        day += _ONE_DAY\n        while not _business_day(day):\n            day += _ONE_DAY\n    return day\n\n\ndef delay_points(\n    expected: datetime.date, today: datetime.date, disaster: bool\n) -> int:\n    \"\"\"배송 예정일과 오늘 날짜로 지연 보상 포인트를 돌려준다.\"\"\"\n    if disaster or today <= expected:\n        return 0\n\n    day = expected\n    business_days = 0\n    while day < today:\n        day += _ONE_DAY\n        if _business_day(day):\n            business_days += 1\n            if business_days > 3:\n                return 2000\n    return 0\n\n\ndef return_fee(\n    received: datetime.date, today: datetime.date, reason: str, item: dict\n) -> int | None:\n    \"\"\"반품할 때 고객이 낼 배송비를 돌려준다. 반품할 수 없으면 None.\"\"\"\n    days = (today - received).days\n    if days < 0:\n        return None\n\n    if reason == \"불량\":\n        return 0 if days <= 45 else None\n\n    if reason != \"변심\":\n        raise ValueError('reason은 \"변심\" 또는 \"불량\"이어야 합니다.')\n\n    category = item[\"category\"]\n    if category in {\"속옷\", \"양말\", \"수영복\", \"주문 제작\"}:\n        return None\n    if category == \"향수\" and item[\"opened\"]:\n        return None\n\n    limit = 10\n    if item[\"discount\"] >= 50:\n        limit = min(limit, 5)\n    if category == \"해외 직구\":\n        limit = min(limit, 7)\n\n    if days > limit:\n        return None\n    if category == \"해외 직구\":\n        return 25000\n    if item[\"gold\"] and not item[\"free_used\"]:\n        return 0\n    return 6400\n",
+  "tests": "import datetime\n\nimport rules\n\n\ndef test_ship_date_before_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 13, 59)) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_date_at_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0)) == datetime.date(2026, 12, 24)\n\n\ndef test_ship_date_just_after_cutoff():\n    assert rules.ship_date(datetime.datetime(2026, 12, 24, 14, 0, 0, 1)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_date_on_saturday():\n    assert rules.ship_date(datetime.datetime(2026, 12, 26, 10, 0)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_date_on_sunday():\n    assert rules.ship_date(datetime.datetime(2026, 12, 27, 10, 0)) == datetime.date(2026, 12, 28)\n\n\ndef test_ship_date_on_holiday():\n    assert rules.ship_date(datetime.datetime(2027, 1, 1, 10, 0)) == datetime.date(2027, 1, 4)\n\n\ndef test_delay_points_on_expected_date():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 22), False) == 0\n\n\ndef test_delay_points_before_expected_date():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 21), False) == 0\n\n\ndef test_delay_points_at_three_business_days():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 28), False) == 0\n\n\ndef test_delay_points_at_four_business_days():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), False) == 2000\n\n\ndef test_delay_points_excluded_for_disaster():\n    assert rules.delay_points(datetime.date(2026, 12, 22), datetime.date(2026, 12, 29), True) == 0\n\n\ndef _item(**overrides):\n    item = {\n        \"category\": \"일반\",\n        \"opened\": False,\n        \"discount\": 0,\n        \"gold\": False,\n        \"free_used\": False,\n    }\n    item.update(overrides)\n    return item\n\n\ndef test_return_on_received_date():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 1), \"변심\", _item()) == 6400\n\n\ndef test_return_before_received_date():\n    assert rules.return_fee(datetime.date(2026, 1, 2), datetime.date(2026, 1, 1), \"변심\", _item()) is None\n\n\ndef test_return_on_tenth_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 11), \"변심\", _item()) == 6400\n\n\ndef test_return_after_tenth_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 12), \"변심\", _item()) is None\n\n\ndef test_discounted_return_on_fifth_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 6), \"변심\", _item(discount=50)) == 6400\n\n\ndef test_discounted_return_after_fifth_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 7), \"변심\", _item(discount=50)) is None\n\n\ndef test_discount_below_threshold():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 11), \"변심\", _item(discount=49)) == 6400\n\n\ndef test_overseas_return_on_seventh_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 8), \"변심\", _item(category=\"해외 직구\")) == 25000\n\n\ndef test_overseas_return_after_seventh_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 9), \"변심\", _item(category=\"해외 직구\")) is None\n\n\ndef test_discounted_overseas_return_uses_shorter_period():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 7), \"변심\", _item(category=\"해외 직구\", discount=50)) is None\n\n\ndef test_gold_overseas_return_is_not_free():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 8), \"변심\", _item(category=\"해외 직구\", gold=True)) == 25000\n\n\ndef test_gold_first_return_is_free():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(gold=True, free_used=False)) == 0\n\n\ndef test_gold_after_free_return_is_used():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(gold=True, free_used=True)) == 6400\n\n\ndef test_underwear_change_of_mind():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(category=\"속옷\")) is None\n\n\ndef test_socks_change_of_mind():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(category=\"양말\")) is None\n\n\ndef test_swimwear_change_of_mind():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(category=\"수영복\")) is None\n\n\ndef test_custom_item_change_of_mind():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(category=\"주문 제작\")) is None\n\n\ndef test_opened_perfume_change_of_mind():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(category=\"향수\", opened=True)) is None\n\n\ndef test_unopened_perfume_change_of_mind():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 1, 2), \"변심\", _item(category=\"향수\", opened=False)) == 6400\n\n\ndef test_defective_return_on_forty_fifth_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item()) == 0\n\n\ndef test_defective_return_after_forty_fifth_day():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 16), \"불량\", _item()) is None\n\n\ndef test_defective_overseas_discounted_item():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item(category=\"해외 직구\", discount=50)) == 0\n\n\ndef test_defective_opened_perfume():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item(category=\"향수\", opened=True)) == 0\n\n\ndef test_defective_underwear():\n    assert rules.return_fee(datetime.date(2026, 1, 1), datetime.date(2026, 2, 15), \"불량\", _item(category=\"속옷\")) == 0\n",
+  "hidden": {
+   "T01": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T02": {
+    "ok": true,
+    "got": "'2026-12-22'"
+   },
+   "T03": {
+    "ok": true,
+    "got": "'2026-12-23'"
+   },
+   "T04": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T05": {
+    "ok": true,
+    "got": "'2026-12-21'"
+   },
+   "T06": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T07": {
+    "ok": true,
+    "got": "'2026-12-28'"
+   },
+   "T08": {
+    "ok": true,
+    "got": "'2027-01-04'"
+   },
+   "T09": {
+    "ok": true,
+    "got": "0"
+   },
+   "T10": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T11": {
+    "ok": true,
+    "got": "0"
+   },
+   "T12": {
+    "ok": true,
+    "got": "2000"
+   },
+   "T13": {
+    "ok": true,
+    "got": "0"
+   },
+   "T14": {
+    "ok": true,
+    "got": "0"
+   },
+   "T15": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T16": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T17": {
+    "ok": true,
+    "got": "None"
+   },
+   "T18": {
+    "ok": true,
+    "got": "None"
+   },
+   "T19": {
+    "ok": true,
+    "got": "None"
+   },
+   "T20": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T21": {
+    "ok": true,
+    "got": "None"
+   },
+   "T22": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T23": {
+    "ok": true,
+    "got": "None"
+   },
+   "T24": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T25": {
+    "ok": true,
+    "got": "0"
+   },
+   "T26": {
+    "ok": true,
+    "got": "6400"
+   },
+   "T27": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T28": {
+    "ok": true,
+    "got": "None"
+   },
+   "T29": {
+    "ok": true,
+    "got": "25000"
+   },
+   "T30": {
+    "ok": true,
+    "got": "None"
+   },
+   "T31": {
+    "ok": true,
+    "got": "0"
+   },
+   "T32": {
+    "ok": true,
+    "got": "None"
+   },
+   "T33": {
+    "ok": true,
+    "got": "0"
+   },
+   "T34": {
+    "ok": true,
+    "got": "0"
+   }
+  },
+  "own": {
+   "passed": 35,
+   "total": 35,
+   "failed": []
+  },
+  "usage": {
+   "in": 1376,
+   "out": 548,
+   "sec": 10.910391000004893,
+   "calls": 1
+  }
+ }
+]

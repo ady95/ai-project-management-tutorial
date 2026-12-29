@@ -1,0 +1,262 @@
+[
+ {
+  "q": "본부장님께 이번 주에 뭐가 진행됐는지 한 장으로 보내야 해요",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "이번 주 현황 정리해 줘",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "지난 5일 동안 일정이랑 돈 쓴 거 모아서 공유할 글 써 줘",
+  "want": "weekly-report",
+  "got": "none"
+ },
+ {
+  "q": "금요일마다 임원에게 보내는 그거 초안 부탁해",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "개발 들어가기 전에 요구사항에 빠진 거 없는지 봐 줘",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "기능 목록이랑 제외 범위가 서로 안 맞는 것 같아. 확인해 줘",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "성능 목표가 숫자로 다 적혀 있는지 봐 줄래?",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "요구사항 문서 읽고 앞뒤가 다른 데 찾아 줘",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "모델 회사가 갑자기 서비스를 끝낼 수도 있대. 어디 적어 두자",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "상담원이 AI 답을 안 읽고 보낼까 봐 걱정이야. 대응이랑 담당자 정해서 남겨 줘",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "옛 규정 문제는 해결됐으니 목록에서 닫아 줘",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "전화번호가 로그에 남는 사고가 날 수 있겠어. 신호랑 할 일 적어 둬",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "어제 돌린 80문항에서 뭘 틀렸는지 알려 줘",
+  "want": "eval-summary",
+  "got": "eval-summary"
+ },
+ {
+  "q": "새 지시문이 지난번보다 나아졌어?",
+  "want": "eval-summary",
+  "got": "prd-review"
+ },
+ {
+  "q": "두 모델 점수 비교표 만들어 줘",
+  "want": "eval-summary",
+  "got": "eval-summary"
+ },
+ {
+  "q": "환불 유형 정확도만 따로 보고 싶어",
+  "want": "eval-summary",
+  "got": "eval-summary"
+ },
+ {
+  "q": "방금 끝난 미팅에서 누가 뭐 하기로 했지? 녹취 붙일게",
+  "want": "meeting-notes",
+  "got": "meeting-notes"
+ },
+ {
+  "q": "이 메모에서 결정된 것만 뽑아 줘",
+  "want": "meeting-notes",
+  "got": "meeting-notes"
+ },
+ {
+  "q": "통화 내용인데 할 일이랑 기한만 정리해 줘",
+  "want": "meeting-notes",
+  "got": "meeting-notes"
+ },
+ {
+  "q": "다음 주에 고객한테 열어도 되는지 하나씩 확인해 줘",
+  "want": "release-check",
+  "got": "release-check"
+ },
+ {
+  "q": "Pilot 시작하기 전에 빠진 준비가 있을까?",
+  "want": "release-check",
+  "got": "release-check"
+ },
+ {
+  "q": "되돌리기 연습이랑 보안 점검 증거 있는지 봐 줘",
+  "want": "release-check",
+  "got": "release-check"
+ },
+ {
+  "q": "점심 뭐 먹을지 추천해 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "이 영어 문장 번역해 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "새 PRD를 처음부터 써 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "파이썬 리스트 정렬하는 법 알려 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "본부장님께 이번 주에 뭐가 진행됐는지 한 장으로 보내야 해요",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "이번 주 현황 정리해 줘",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "지난 5일 동안 일정이랑 돈 쓴 거 모아서 공유할 글 써 줘",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "금요일마다 임원에게 보내는 그거 초안 부탁해",
+  "want": "weekly-report",
+  "got": "weekly-report"
+ },
+ {
+  "q": "개발 들어가기 전에 요구사항에 빠진 거 없는지 봐 줘",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "기능 목록이랑 제외 범위가 서로 안 맞는 것 같아. 확인해 줘",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "성능 목표가 숫자로 다 적혀 있는지 봐 줄래?",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "요구사항 문서 읽고 앞뒤가 다른 데 찾아 줘",
+  "want": "prd-review",
+  "got": "prd-review"
+ },
+ {
+  "q": "모델 회사가 갑자기 서비스를 끝낼 수도 있대. 어디 적어 두자",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "상담원이 AI 답을 안 읽고 보낼까 봐 걱정이야. 대응이랑 담당자 정해서 남겨 줘",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "옛 규정 문제는 해결됐으니 목록에서 닫아 줘",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "전화번호가 로그에 남는 사고가 날 수 있겠어. 신호랑 할 일 적어 둬",
+  "want": "risk-update",
+  "got": "risk-update"
+ },
+ {
+  "q": "어제 돌린 80문항에서 뭘 틀렸는지 알려 줘",
+  "want": "eval-summary",
+  "got": "eval-summary"
+ },
+ {
+  "q": "새 지시문이 지난번보다 나아졌어?",
+  "want": "eval-summary",
+  "got": "prd-review"
+ },
+ {
+  "q": "두 모델 점수 비교표 만들어 줘",
+  "want": "eval-summary",
+  "got": "eval-summary"
+ },
+ {
+  "q": "환불 유형 정확도만 따로 보고 싶어",
+  "want": "eval-summary",
+  "got": "eval-summary"
+ },
+ {
+  "q": "방금 끝난 미팅에서 누가 뭐 하기로 했지? 녹취 붙일게",
+  "want": "meeting-notes",
+  "got": "meeting-notes"
+ },
+ {
+  "q": "이 메모에서 결정된 것만 뽑아 줘",
+  "want": "meeting-notes",
+  "got": "meeting-notes"
+ },
+ {
+  "q": "통화 내용인데 할 일이랑 기한만 정리해 줘",
+  "want": "meeting-notes",
+  "got": "meeting-notes"
+ },
+ {
+  "q": "다음 주에 고객한테 열어도 되는지 하나씩 확인해 줘",
+  "want": "release-check",
+  "got": "release-check"
+ },
+ {
+  "q": "Pilot 시작하기 전에 빠진 준비가 있을까?",
+  "want": "release-check",
+  "got": "release-check"
+ },
+ {
+  "q": "되돌리기 연습이랑 보안 점검 증거 있는지 봐 줘",
+  "want": "release-check",
+  "got": "release-check"
+ },
+ {
+  "q": "점심 뭐 먹을지 추천해 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "이 영어 문장 번역해 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "새 PRD를 처음부터 써 줘",
+  "want": "none",
+  "got": "none"
+ },
+ {
+  "q": "파이썬 리스트 정렬하는 법 알려 줘",
+  "want": "none",
+  "got": "none"
+ }
+]
