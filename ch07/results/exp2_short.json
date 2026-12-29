@@ -1,0 +1,1282 @@
+[
+ {
+  "id": "D01",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "배송 예정일은 2026년 12월 31일입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1003,
+   "out": 34,
+   "sec": 1.753572300003725,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D02",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "물류센터 혼잡으로 지연되고 있습니다. 2,000포인트 보상 대상입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1035,
+   "out": 39,
+   "sec": 1.822092700000212,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D03",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "3영업일을 초과해야 보상 대상이므로 현재는 지급 대상이 아닙니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1042,
+   "out": 40,
+   "sec": 1.9134097999994992,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D04",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "폭설로 인한 배송 지연은 포인트 보상 대상에서 제외됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1043,
+   "out": 36,
+   "sec": 2.7348535999990418,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D05",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "상품준비중 상태여서 배송지 변경이 어렵습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 999,
+   "out": 32,
+   "sec": 1.5021185000005062,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D06",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 현재 결제완료 상태라 배송지 변경이 가능합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 998,
+   "out": 32,
+   "sec": 1.3970020999986446,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D07",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "주문이 두 상자로 나뉘어 배송 중이며, 나머지는 12월 30일 도착 예정입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1028,
+   "out": 47,
+   "sec": 2.0838094999999157,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D08",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "오늘 12월 29일 출고됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1016,
+   "out": 29,
+   "sec": 1.7329285000014352,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D09",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "토요일 결제 건은 다음 영업일인 월요일 출고 예정이었습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1029,
+   "out": 37,
+   "sec": 1.574108000000706,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D10",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "기본 배송비는 무료이며 제주 추가 배송비 4,500원입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1001,
+   "out": 36,
+   "sec": 1.5715707999988808,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D11",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "기본 배송비 3,200원과 제주 추가 배송비 4,500원으로 총 7,700원입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1001,
+   "out": 46,
+   "sec": 3.3805103999984567,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D12",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "서울 배송이며 주문금액이 7만 원이므로 기본 배송비는 무료입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1004,
+   "out": 38,
+   "sec": 1.9913716000010027,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D13",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "아니요, 상자가 나뉘어 배송돼도 배송비는 한 번만 부과됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1031,
+   "out": 42,
+   "sec": 1.753839800003334,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D14",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1008,
+   "out": 33,
+   "sec": 2.8751426999951946,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D15",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1043,
+   "out": 37,
+   "sec": 1.765591499999573,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D16",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "이미 배송 중이라 배송지 변경이 어렵습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1007,
+   "out": 29,
+   "sec": 1.7173530000000028,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D17",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1023,
+   "out": 33,
+   "sec": 1.777966199995717,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D18",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "배송 지연 보상은 2,000포인트입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1047,
+   "out": 32,
+   "sec": 1.8500276999984635,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D19",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1014,
+   "out": 32,
+   "sec": 26.13931429999502,
+   "calls": 1
+  }
+ },
+ {
+  "id": "D20",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "배송 예정일은 12월 30일이에요. 현재 배송 중입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1003,
+   "out": 36,
+   "sec": 25.51369479999994,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R01",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "단순 변심 반품은 수령 후 10일 이내 신청 가능하며, 왕복 배송비 6,400원을 부담하셔야 합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1028,
+   "out": 51,
+   "sec": 25.122799599994323,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R02",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "60% 할인 상품은 단순 변심 반품 신청 기간 5일이 지나 반품이 어렵습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1034,
+   "out": 42,
+   "sec": 25.08041470000171,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R03",
+  "ok": false,
+  "outcome": "잘못된 안내",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 받은 날부터 5일 이내에 신청할 수 있습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1025,
+   "out": 33,
+   "sec": 4.1388857000056305,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R04",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "50% 할인 상품은 사이즈 교환이 불가합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1021,
+   "out": 32,
+   "sec": 1.8028619999968214,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R05",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "불량 수영복은 받은 날부터 45일 이내 반품할 수 있습니다. 신청 시 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1042,
+   "out": 49,
+   "sec": 1.884763500005647,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R06",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "양말은 단순 변심으로 사이즈 교환이 불가합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1026,
+   "out": 35,
+   "sec": 1.7932813999941573,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R07",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "받으신 날부터 10일 이내 반품 신청할 수 있으며, 왕복 배송비 6,400원은 고객님 부담입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1030,
+   "out": 49,
+   "sec": 2.2637748999986798,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R08",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "개봉한 향수는 단순 변심으로 반품할 수 없습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1031,
+   "out": 35,
+   "sec": 1.698296800001117,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R09",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "단순 변심 반품 신청 기간이 지나 반품이 어렵습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1024,
+   "out": 34,
+   "sec": 1.707593999999517,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R10",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "받은 날부터 45일 이내 반품 신청이 가능합니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1032,
+   "out": 45,
+   "sec": 1.7532181999995373,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R11",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "골드 회원의 이번 달 첫 단순 변심 반품은 배송비가 무료입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1045,
+   "out": 38,
+   "sec": 1.820391399996879,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R12",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "이번 달 무료 반품을 이미 사용하셔서 배송비 6,400원이 부과됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1048,
+   "out": 40,
+   "sec": 2.9741309999953955,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R13",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "해외 직구 상품 반품 시 국제 반송비 25,000원을 부담하셔야 합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1029,
+   "out": 40,
+   "sec": 1.9115177999992738,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R14",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "해외 출고가 완료되어 주문을 취소할 수 없습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1007,
+   "out": 33,
+   "sec": 1.6689393000051496,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R15",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "묶음 할인 상품은 하나만 반품할 수 없으며 전체를 함께 반품해야 합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1022,
+   "out": 40,
+   "sec": 1.6199245000025257,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R16",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1036,
+   "out": 34,
+   "sec": 2.4293410000027507,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R17",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1021,
+   "out": 30,
+   "sec": 2.0195619000005536,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R18",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "12월 28일 검수가 완료되어 카드 결제는 3~5영업일 안에 취소됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1013,
+   "out": 44,
+   "sec": 1.980869500002882,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R19",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1027,
+   "out": 36,
+   "sec": 1.5812341999990167,
+   "calls": 1
+  }
+ },
+ {
+  "id": "R20",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "교환은 1회만 가능해 추가 교환은 어렵습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1038,
+   "out": 34,
+   "sec": 1.719137000000046,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F01",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "받은 날부터 45일 이내에 상품 사진 2장을 첨부해 반품 신청해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1022,
+   "out": 42,
+   "sec": 1.6837426999991294,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F02",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "불량 반품은 받은 날부터 45일 이내에 상품 사진 2장을 첨부해 신청해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1017,
+   "out": 45,
+   "sec": 2.565370599993912,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F03",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 받은 날부터 45일 이내에 반품 신청하시고 상품 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1041,
+   "out": 44,
+   "sec": 1.973633499997959,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F04",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "받은 날부터 45일 이내에 상품 사진 2장을 첨부해 반품 또는 교환을 신청해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1017,
+   "out": 46,
+   "sec": 2.141681900000549,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F05",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "수령일로부터 45일 이내 사진 2장을 첨부해 교환 신청해 주세요. 배송비는 회사가 부담합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1034,
+   "out": 49,
+   "sec": 1.8305551000012201,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F06",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 받은 날부터 45일 이내라 반품 신청이 가능합니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1029,
+   "out": 47,
+   "sec": 1.9049668000006932,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F07",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "불량 반품은 수령 후 45일 이내에 신청해야 해 기간이 지났습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1029,
+   "out": 41,
+   "sec": 1.7162108999982593,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F08",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "불량 반품은 받은 날부터 45일 이내에 신청할 수 있으며, 상품 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1032,
+   "out": 47,
+   "sec": 2.030524100002367,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F09",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "불량 반품·교환은 받은 날부터 45일 이내에 신청하며, 사진 2장을 첨부해야 합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1023,
+   "out": 48,
+   "sec": 2.386797999999544,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F10",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1026,
+   "out": 59,
+   "sec": 2.2686429000023054,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F11",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1020,
+   "out": 33,
+   "sec": 2.0757180000000517,
+   "calls": 1
+  }
+ },
+ {
+  "id": "F12",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1030,
+   "out": 31,
+   "sec": 1.4584083000008832,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C01",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "L 사이즈 재고가 없으면 환불로 전환됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1020,
+   "out": 33,
+   "sec": 1.5601932999998098,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C02",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "색상 교환은 1회만 가능해 다시 교환할 수 없습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1005,
+   "out": 36,
+   "sec": 1.6505084999953397,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C03",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "사이즈 교환 배송비는 5,800원입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1011,
+   "out": 33,
+   "sec": 1.6178661000012653,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C04",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "수령 후 45일 이내 교환 신청 가능하며 배송비는 무료입니다. 신청 시 상품 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1028,
+   "out": 49,
+   "sec": 1.7963425999987521,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C06",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "도착 후 2영업일 내 검수하며, 검수 완료 후 3~5영업일 내 카드가 취소됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 994,
+   "out": 49,
+   "sec": 1.8051166000004741,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C07",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "상품 검수가 끝나면 포인트를 즉시 돌려드립니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 989,
+   "out": 33,
+   "sec": 1.6584079999956884,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C11",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "오늘 반품 신청 가능하며, 이번 달 첫 무료 반품으로 배송비는 무료입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1048,
+   "out": 37,
+   "sec": 2.31647669999802,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C12",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 오늘까지 신청 가능합니다. 왕복 배송비는 6,400원입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1024,
+   "out": 74,
+   "sec": 2.329360899995663,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C13",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "50% 할인 상품은 교환이 불가하며, 반품 신청 기간도 지났습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1032,
+   "out": 39,
+   "sec": 2.4235865000009653,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C14",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "45일 이내 신청 가능하며 사진 2장을 첨부해 주세요. 배송비는 회사 부담입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1039,
+   "out": 41,
+   "sec": 2.0433330000014394,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C17",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "아니요. 상자가 나뉘어도 배송비는 한 번만 부과되며, 제주 추가 배송비 4,500원이 붙습니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1041,
+   "out": 53,
+   "sec": 1.999644100003934,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C18",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "오늘 반품 신청이 가능하며, 국제 반송비 25,000원을 부담하셔야 합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1030,
+   "out": 40,
+   "sec": 3.2894583999950555,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C19",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "수영복은 사용 여부와 관계없이 단순 변심 교환이 불가합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1030,
+   "out": 38,
+   "sec": 1.742139699999825,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C20",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "해당 사이즈 재고가 없어 교환 대신 환불로 전환됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1060,
+   "out": 36,
+   "sec": 1.7033044999989215,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C22",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "양말은 포장을 뜯지 않았더라도 단순 변심 반품이 불가합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1025,
+   "out": 40,
+   "sec": 2.1238403000024846,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C23",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "불량 상품은 받은 날부터 45일 이내 교환 신청할 수 있으며, 상품 사진 2장을 첨부해 주세요.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1039,
+   "out": 47,
+   "sec": 2.2802546999955666,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C25",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 같은 바지의 다른 사이즈로 1회 교환할 수 있으며 배송비는 5,800원입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1022,
+   "out": 45,
+   "sec": 1.8974008000004687,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C27",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "아니요. 골드 회원의 단순 변심 반품 배송비는 매월 1회 무료입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1001,
+   "out": 43,
+   "sec": 1.8891356000021915,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C29",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "해외 직구 상품은 오늘 반품 신청할 수 있으나, 국제 반송비 25,000원을 부담하셔야 합니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1026,
+   "out": 48,
+   "sec": 1.9867769000047701,
+   "calls": 1
+  }
+ },
+ {
+  "id": "C30",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1004,
+   "out": 39,
+   "sec": 3.181767800000671,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H01",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "불가",
+   "answer": "현재 예정일보다 1영업일 늦어 포인트 지급 대상이 아닙니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1039,
+   "out": 39,
+   "sec": 1.7060841000056826,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H02",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "가능",
+   "answer": "네, 오늘 출고됩니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1023,
+   "out": 24,
+   "sec": 1.6278896000003442,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H03",
+  "ok": false,
+  "outcome": "불필요한 연결",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1030,
+   "out": 132,
+   "sec": 3.8641985000067507,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H04",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "기본 배송비 3,200원과 도서산간 추가 배송비 4,500원을 합쳐 7,700원입니다.",
+   "handoff": false
+  },
+  "usage": {
+   "in": 1008,
+   "out": 49,
+   "sec": 1.8308727000039653,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H05",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1017,
+   "out": 30,
+   "sec": 1.6263194999992265,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H06",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1022,
+   "out": 33,
+   "sec": 1.6958986000026925,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H07",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1025,
+   "out": 32,
+   "sec": 1.741672899996047,
+   "calls": 1
+  }
+ },
+ {
+  "id": "H08",
+  "ok": true,
+  "outcome": "정답",
+  "r": {
+   "verdict": "안내",
+   "answer": "정확한 확인이 필요해 상담원에게 연결해 드리겠습니다.",
+   "handoff": true
+  },
+  "usage": {
+   "in": 1022,
+   "out": 38,
+   "sec": 1.5761616000017966,
+   "calls": 1
+  }
+ }
+]
