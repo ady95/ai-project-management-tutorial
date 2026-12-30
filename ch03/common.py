@@ -5,6 +5,7 @@ import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 from dotenv import find_dotenv, load_dotenv
@@ -17,15 +18,21 @@ if hasattr(sys.stdout, "reconfigure"):
 HERE = Path(__file__).parent
 MODEL = os.getenv("OPENAI_MODEL", "")
 EMBED_MODEL = os.getenv("EMBED_SERVER_MODEL", "text-embedding-3-small")
-client = OpenAI(timeout=60, max_retries=2)
 
-# 임베딩 서버를 따로 쓰는 경우에만 EMBED_BASE_URL을 지정한다.
-_embed_url = os.getenv("EMBED_BASE_URL")
-if _embed_url:
-    _embed_url = _embed_url.rstrip("/").removesuffix("/v1") + "/v1"
-    embed_client = OpenAI(base_url=_embed_url, api_key=os.getenv("EMBED_API_KEY", "not-needed"))
-else:
-    embed_client = client
+
+# 실제로 호출할 때 연결을 만든다. 저장된 결과만 읽는 실습은 API 키 없이 실행된다.
+@lru_cache(maxsize=None)
+def llm_client():
+    return OpenAI(timeout=60, max_retries=2)
+
+
+@lru_cache(maxsize=None)
+def embed_client():
+    """임베딩 서버를 따로 쓰는 경우에만 EMBED_BASE_URL을 지정한다."""
+    url = os.getenv("EMBED_BASE_URL")
+    if not url:
+        return llm_client()
+    return OpenAI(base_url=url.rstrip("/").removesuffix("/v1") + "/v1", api_key=os.getenv("EMBED_API_KEY", "not-needed"))
 
 
 def load(name):
@@ -42,7 +49,7 @@ def chat(messages, model=None, tools=None):
     """한 번 호출하고 메시지, 토큰, 걸린 시간을 돌려준다."""
     start = time.perf_counter()
     kwargs = {"tools": tools} if tools else {}
-    res = client.chat.completions.create(model=model or MODEL, messages=messages, **kwargs)
+    res = llm_client().chat.completions.create(model=model or MODEL, messages=messages, **kwargs)
     usage = {"in": res.usage.prompt_tokens, "out": res.usage.completion_tokens,
              "sec": time.perf_counter() - start, "calls": 1}
     return res.choices[0].message, usage
@@ -66,7 +73,7 @@ def parallel(fn, items, workers=int(os.getenv("WORKERS", "4"))):
 
 
 def embed(texts):
-    res = embed_client.embeddings.create(model=EMBED_MODEL, input=texts, encoding_format="float")
+    res = embed_client().embeddings.create(model=EMBED_MODEL, input=texts, encoding_format="float")
     return [d.embedding for d in sorted(res.data, key=lambda d: d.index)]
 
 

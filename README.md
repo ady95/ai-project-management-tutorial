@@ -20,4 +20,4 @@
 pip install -r ch03/requirements.txt
 ```
 
-`.env.example`을 `.env`로 복사한 뒤 API 키와 모델 이름을 채웁니다. OpenAI 또는 OpenAI 호환 API를 사용할 수 있습니다. API 사용료가 발생할 수 있습니다.
+`.env.example`을 `.env`로 복사한 뒤 API 키와 모델 이름을 채웁니다. OpenAI 또는 OpenAI 호환 API를 사용할 수 있습니다. API 사용료가 발생할 수 있습니다. 각 폴더의 안내에 "API 불필요"라고 적힌 스크립트는 키 없이 실행됩니다.

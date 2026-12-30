@@ -19,3 +19,18 @@
 | [13-weekly-report](13-weekly-report.md) | 매주 | 09-2 |
 | [14-operation-runbook](14-operation-runbook.md) | 운영을 시작하기 전 | 08-4 |
 | [15-retrospective](15-retrospective.md) | 단계나 프로젝트를 마칠 때 | 10-6 |
+
+## 채운 예시 찾기
+
+양식과 ch10/docs의 문서는 번호가 서로 다릅니다. 이름을 보고 찾으세요.
+
+| 빈 양식 (toolkit) | 채운 예시 (ch10/docs) |
+|---|---|
+| 03 AI PRD | 03 AI PRD |
+| 04 AI Readiness Checklist | 04 데이터 준비도 보고서 |
+| 06 Architecture Decision Record | 05 기술 의사결정 기록 |
+| 09 AI Evaluation Plan | 08 AI 평가 보고서 (계획의 결과) |
+| 10 AI Risk Register | 10 AI Risk Register |
+| 11 AI Cost Model | 09 비용 모델 |
+| 14 AI Operation Runbook | 13 AI 운영 가이드 |
+| 15 AI Project Retrospective | 15 AI Project Retrospective |
